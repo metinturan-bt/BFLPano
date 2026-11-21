@@ -2,7 +2,7 @@
 <html lang="tr" class="h-full bg-slate-900">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bafra Fen Lisesi LCD Pano Dashboard</title>
 
     <!-- Uygulama olarak yüklenebilirlik (PWA) -->
@@ -14,17 +14,101 @@
     <!-- Bağlantıları erken kur (yazı tipi / ikon yüklemesini hızlandırır) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Awesome simgeleri: yalnızca kullanılanlar, dosyaya gömülü (internet/CDN gerekmez) -->
+    <style id="fa-subset">/* Font Awesome Free 6.4.0 (CC BY 4.0 / SIL OFL 1.1) — yalnızca bu panoda kullanılan simgelerle küçültülmüş, dosyaya gömülü */
+@font-face{font-family:"FA Subset";font-style:normal;font-weight:900;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+.fa-solid,.fa-regular{font-family:"FA Subset";font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased;display:inline-block}
+.fa-solid{font-weight:900}.fa-regular{font-weight:400}
+.fa-arrow-down::before{content:"\f063"}
+.fa-arrow-up::before{content:"\f062"}
+.fa-arrows-rotate::before{content:"\f021"}
+.fa-bed::before{content:"\f236"}
+.fa-bolt::before{content:"\f0e7"}
+.fa-box-archive::before{content:"\f187"}
+.fa-calendar-check::before{content:"\f274"}
+.fa-chart-line::before{content:"\f201"}
+.fa-circle-check::before{content:"\f058"}
+.fa-circle-info::before{content:"\f05a"}
+.fa-cloud::before{content:"\f0c2"}
+.fa-cloud-bolt::before{content:"\f76c"}
+.fa-cloud-moon::before{content:"\f6c3"}
+.fa-cloud-rain::before{content:"\f73d"}
+.fa-cloud-showers-heavy::before{content:"\f740"}
+.fa-cloud-sun::before{content:"\f6c4"}
+.fa-compress::before{content:"\f066"}
+.fa-download::before{content:"\f019"}
+.fa-droplet::before{content:"\f043"}
+.fa-equals::before{content:"\3d"}
+.fa-expand::before{content:"\f065"}
+.fa-file-excel::before{content:"\f1c3"}
+.fa-fire::before{content:"\f06d"}
+.fa-floppy-disk::before{content:"\f0c7"}
+.fa-gear::before{content:"\f013"}
+.fa-graduation-cap::before{content:"\f19d"}
+.fa-images::before{content:"\f302"}
+.fa-leaf::before{content:"\f06c"}
+.fa-lightbulb::before{content:"\f0eb"}
+.fa-link-slash::before{content:"\f127"}
+.fa-location-dot::before{content:"\f3c5"}
+.fa-lock::before{content:"\f023"}
+.fa-moon::before{content:"\f186"}
+.fa-newspaper::before{content:"\f1ea"}
+.fa-pen-to-square::before{content:"\f044"}
+.fa-plug::before{content:"\f1e6"}
+.fa-plus::before{content:"\2b"}
+.fa-right-long::before{content:"\f30b"}
+.fa-school::before{content:"\f549"}
+.fa-sliders::before{content:"\f1de"}
+.fa-smog::before{content:"\f75f"}
+.fa-snowflake::before{content:"\f2dc"}
+.fa-sun::before{content:"\f185"}
+.fa-trash::before{content:"\f1f8"}
+.fa-triangle-exclamation::before{content:"\f071"}
+.fa-user-shield::before{content:"\f505"}
+.fa-wallet::before{content:"\f555"}
+.fa-xmark::before{content:"\f00d"}</style>
     <!-- Google Fonts: Oswald & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Güvenlik politikası: yalnızca bilinen kaynaklara izin verir (dış sayfa çerçeveleri https, veritabanı bağlantısı https) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
+
+    <!-- NOT: Aşağıdaki Tailwind CSS ÖNCEDEN DERLENMİŞTİR. HTML ya da JavaScript içinde yeni bir Tailwind sınıfı kullanırsanız CSS'in yeniden derlenmesi gerekir; aksi halde o sınıf sessizce çalışmaz. -->
     <!-- Önceden derlenmiş Tailwind CSS (tarayıcıda JIT derleme yok, internet kopsa da stiller bozulmaz) -->
-    <style id="tailwind-compiled">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[200\]{z-index:200}.col-span-1{grid-column:span 1/span 1}.-mx-1{margin-left:-.25rem;margin-right:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.ml-1{margin-left:.25rem}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-16{height:4rem}.h-2{height:.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.h-screen{height:100vh}.max-h-\[90vh\]{max-height:90vh}.min-h-0{min-height:0}.min-h-\[1\.25rem\]{min-height:1.25rem}.min-h-\[6\.5rem\]{min-height:6.5rem}.min-h-full{min-height:100%}.w-0{width:0}.w-1\.5{width:.375rem}.w-11{width:2.75rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.w-screen{width:100vw}.min-w-0{min-width:0}.min-w-\[200px\]{min-width:200px}.min-w-\[210px\]{min-width:210px}.max-w-4xl{max-width:56rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-\[minmax\(0\2c 1\.45fr\)_repeat\(3\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr))}.grid-cols-\[minmax\(0\2c 1fr\)_auto_minmax\(0\2c 1fr\)\]{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-2{row-gap:.5rem}.space-x-1>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.25rem*var(--tw-space-x-reverse));margin-left:calc(.25rem*(1 - var(--tw-space-x-reverse)))}.space-x-1\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.375rem*var(--tw-space-x-reverse));margin-left:calc(.375rem*(1 - var(--tw-space-x-reverse)))}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-x-3>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.75rem*var(--tw-space-x-reverse));margin-left:calc(.75rem*(1 - var(--tw-space-x-reverse)))}.space-x-4>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem*var(--tw-space-x-reverse));margin-left:calc(1rem*(1 - var(--tw-space-x-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-800>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(30 41 59/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\[\#0B192C\]{--tw-border-opacity:1;border-color:rgb(11 25 44/var(--tw-border-opacity,1))}.border-\[\#1E3E62\]{--tw-border-opacity:1;border-color:rgb(30 62 98/var(--tw-border-opacity,1))}.border-\[\#E63946\]{--tw-border-opacity:1;border-color:rgb(230 57 70/var(--tw-border-opacity,1))}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500\/50{border-color:rgba(16,185,129,.5)}.border-emerald-700\/50{border-color:rgba(4,120,87,.5)}.border-sky-700\/50{border-color:rgba(3,105,161,.5)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-teal-500{--tw-border-opacity:1;border-color:rgb(20 184 166/var(--tw-border-opacity,1))}.border-teal-500\/60{border-color:rgba(20,184,166,.6)}.border-transparent{border-color:transparent}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-\[\#0A1128\]{--tw-bg-opacity:1;background-color:rgb(10 17 40/var(--tw-bg-opacity,1))}.bg-\[\#0A1128\]\/95{background-color:rgba(10,17,40,.95)}.bg-\[\#0B192C\]{--tw-bg-opacity:1;background-color:rgb(11 25 44/var(--tw-bg-opacity,1))}.bg-\[\#1E3E62\]{--tw-bg-opacity:1;background-color:rgb(30 62 98/var(--tw-bg-opacity,1))}.bg-\[\#E63946\]{--tw-bg-opacity:1;background-color:rgb(230 57 70/var(--tw-bg-opacity,1))}.bg-\[\#E63946\]\/20{background-color:rgba(230,57,70,.2)}.bg-\[\#F8F9FA\]{--tw-bg-opacity:1;background-color:rgb(248 249 250/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-orange-600{--tw-bg-opacity:1;background-color:rgb(234 88 12/var(--tw-bg-opacity,1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-slate-950\/50{background-color:rgba(2,6,23,.5)}.bg-slate-950\/80{background-color:rgba(2,6,23,.8)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.object-fill{-o-object-fit:fill;object-fit:fill}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-2{padding-bottom:.5rem}.pl-5{padding-left:1.25rem}.pr-64{padding-right:16rem}.pt-1{padding-top:.25rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-\[clamp\(1\.25rem\2c calc\(3\.25vw_-_0\.9rem\)\2c 3rem\)\]{font-size:clamp(1.25rem,calc(3.25vw - .9rem),3rem)}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#1E3E62\]{--tw-text-opacity:1;color:rgb(30 62 98/var(--tw-text-opacity,1))}.text-\[\#212529\]{--tw-text-opacity:1;color:rgb(33 37 41/var(--tw-text-opacity,1))}.text-\[\#E63946\]{--tw-text-opacity:1;color:rgb(230 57 70/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-400\/90{color:rgba(251,191,36,.9)}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/90{color:hsla(0,0%,100%,.9)}.underline{text-decoration-line:underline}.accent-teal-500{accent-color:#14b8a6}.opacity-40{opacity:.4}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-\[0_0_15px_rgba\(230\2c 57\2c 70\2c 0\.3\)\]{--tw-shadow:0 0 15px rgba(230,57,70,.3);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_24px_rgba\(230\2c 57\2c 70\2c 0\.45\)\]{--tw-shadow:0 0 24px rgba(230,57,70,.45);--tw-shadow-colored:0 0 24px var(--tw-shadow-color)}.shadow-\[0_0_24px_rgba\(230\2c 57\2c 70\2c 0\.45\)\],.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.drop-shadow-\[0_2px_12px_rgba\(255\2c 255\2c 255\2c 0\.4\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_2px_12px_rgba\(255\2c 255\2c 255\2c 0\.4\)\]{--tw-drop-shadow:drop-shadow(0 2px 12px hsla(0,0%,100%,.4))}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06))}.drop-shadow-md,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.file\:mr-2::file-selector-button{margin-right:.5rem}.file\:rounded-md::file-selector-button{border-radius:.375rem}.file\:border-0::file-selector-button{border-width:0}.file\:bg-teal-700::file-selector-button{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1))}.file\:px-3::file-selector-button{padding-left:.75rem;padding-right:.75rem}.file\:py-1::file-selector-button{padding-top:.25rem;padding-bottom:.25rem}.file\:text-xs::file-selector-button{font-size:.75rem;line-height:1rem}.file\:text-white::file-selector-button{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:bg-\[\#1E3E62\]:hover{--tw-bg-opacity:1;background-color:rgb(30 62 98/var(--tw-bg-opacity,1))}.hover\:bg-\[\#d62839\]:hover{--tw-bg-opacity:1;background-color:rgb(214 40 57/var(--tw-bg-opacity,1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-orange-500:hover{--tw-bg-opacity:1;background-color:rgb(249 115 22/var(--tw-bg-opacity,1))}.hover\:bg-red-900:hover{--tw-bg-opacity:1;background-color:rgb(127 29 29/var(--tw-bg-opacity,1))}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-teal-500:hover{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.hover\:text-red-300:hover{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:file\:bg-teal-600::file-selector-button:hover{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.focus\:border-amber-400:focus{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.focus\:border-teal-400:focus{--tw-border-opacity:1;border-color:rgb(45 212 191/var(--tw-border-opacity,1))}.focus\:border-teal-500:focus{--tw-border-opacity:1;border-color:rgb(20 184 166/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:min-w-\[240px\]{min-width:240px}.sm\:pr-96{padding-right:24rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:h-20{height:5rem}.md\:w-20{width:5rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}}@media (min-width:1024px){.lg\:col-span-10{grid-column:span 10/span 10}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:grid-cols-18{grid-template-columns:repeat(18,minmax(0,1fr))}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}.lg\:text-5xl{font-size:3rem;line-height:1}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width:1280px){.xl\:h-24{height:6rem}.xl\:min-h-\[7\.5rem\]{min-height:7.5rem}.xl\:w-24{width:6rem}.xl\:gap-8{gap:2rem}.xl\:px-4{padding-left:1rem;padding-right:1rem}.xl\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.xl\:text-3xl{font-size:1.875rem;line-height:2.25rem}.xl\:text-5xl{font-size:3rem;line-height:1}.xl\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:1536px){.\32xl\:h-14{height:3.5rem}.\32xl\:h-28{height:7rem}.\32xl\:w-14{width:3.5rem}.\32xl\:w-28{width:7rem}.\32xl\:w-32{width:8rem}.\32xl\:text-4xl{font-size:2.25rem;line-height:2.5rem}.\32xl\:text-base{font-size:1rem;line-height:1.5rem}.\32xl\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style>
+    <style id="tailwind-compiled">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[200\]{z-index:200}.z-\[400\]{z-index:400}.z-\[90\]{z-index:90}.order-1{order:1}.order-2{order:2}.order-3{order:3}.order-first{order:-9999}.col-span-1{grid-column:span 1/span 1}.-mx-1{margin-left:-.25rem;margin-right:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.ml-1{margin-left:.25rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:.5rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.h-screen{height:100vh}.max-h-\[90vh\]{max-height:90vh}.min-h-0{min-height:0}.min-h-\[1\.25rem\]{min-height:1.25rem}.min-h-\[6\.5rem\]{min-height:6.5rem}.min-h-full{min-height:100%}.w-0{width:0}.w-1\.5{width:.375rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.w-screen{width:100vw}.min-w-0{min-width:0}.min-w-\[13rem\]{min-width:13rem}.min-w-\[200px\]{min-width:200px}.max-w-4xl{max-width:56rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-\[minmax\(0\2c 1\.45fr\)_repeat\(3\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-2{row-gap:.5rem}.space-x-1>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.25rem*var(--tw-space-x-reverse));margin-left:calc(.25rem*(1 - var(--tw-space-x-reverse)))}.space-x-1\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.375rem*var(--tw-space-x-reverse));margin-left:calc(.375rem*(1 - var(--tw-space-x-reverse)))}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-x-4>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem*var(--tw-space-x-reverse));margin-left:calc(1rem*(1 - var(--tw-space-x-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-800>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(30 41 59/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\[\#0B192C\]{--tw-border-opacity:1;border-color:rgb(11 25 44/var(--tw-border-opacity,1))}.border-\[\#1E3E62\]{--tw-border-opacity:1;border-color:rgb(30 62 98/var(--tw-border-opacity,1))}.border-\[\#E63946\]{--tw-border-opacity:1;border-color:rgb(230 57 70/var(--tw-border-opacity,1))}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500\/50{border-color:rgba(16,185,129,.5)}.border-emerald-700\/50{border-color:rgba(4,120,87,.5)}.border-sky-700\/50{border-color:rgba(3,105,161,.5)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-teal-500{--tw-border-opacity:1;border-color:rgb(20 184 166/var(--tw-border-opacity,1))}.border-teal-500\/60{border-color:rgba(20,184,166,.6)}.border-teal-700\/60{border-color:rgba(15,118,110,.6)}.border-transparent{border-color:transparent}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-\[\#0A1128\]{--tw-bg-opacity:1;background-color:rgb(10 17 40/var(--tw-bg-opacity,1))}.bg-\[\#0A1128\]\/95{background-color:rgba(10,17,40,.95)}.bg-\[\#0B192C\]{--tw-bg-opacity:1;background-color:rgb(11 25 44/var(--tw-bg-opacity,1))}.bg-\[\#1E3E62\]{--tw-bg-opacity:1;background-color:rgb(30 62 98/var(--tw-bg-opacity,1))}.bg-\[\#E63946\]{--tw-bg-opacity:1;background-color:rgb(230 57 70/var(--tw-bg-opacity,1))}.bg-\[\#E63946\]\/20{background-color:rgba(230,57,70,.2)}.bg-\[\#F8F9FA\]{--tw-bg-opacity:1;background-color:rgb(248 249 250/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-orange-600{--tw-bg-opacity:1;background-color:rgb(234 88 12/var(--tw-bg-opacity,1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-slate-950\/50{background-color:rgba(2,6,23,.5)}.bg-slate-950\/80{background-color:rgba(2,6,23,.8)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.object-fill{-o-object-fit:fill;object-fit:fill}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-2{padding-bottom:.5rem}.pl-5{padding-left:1.25rem}.pr-64{padding-right:16rem}.pt-1{padding-top:.25rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-\[clamp\(1\.25rem\2c calc\(3\.25vw_-_0\.9rem\)\2c 3rem\)\]{font-size:clamp(1.25rem,calc(3.25vw - .9rem),3rem)}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#1E3E62\]{--tw-text-opacity:1;color:rgb(30 62 98/var(--tw-text-opacity,1))}.text-\[\#212529\]{--tw-text-opacity:1;color:rgb(33 37 41/var(--tw-text-opacity,1))}.text-\[\#E63946\]{--tw-text-opacity:1;color:rgb(230 57 70/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-400\/90{color:rgba(251,191,36,.9)}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/90{color:hsla(0,0%,100%,.9)}.underline{text-decoration-line:underline}.accent-teal-500{accent-color:#14b8a6}.opacity-40{opacity:.4}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-\[0_0_15px_rgba\(230\2c 57\2c 70\2c 0\.3\)\]{--tw-shadow:0 0 15px rgba(230,57,70,.3);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_24px_rgba\(230\2c 57\2c 70\2c 0\.45\)\]{--tw-shadow:0 0 24px rgba(230,57,70,.45);--tw-shadow-colored:0 0 24px var(--tw-shadow-color)}.shadow-\[0_0_24px_rgba\(230\2c 57\2c 70\2c 0\.45\)\],.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.drop-shadow-\[0_2px_12px_rgba\(255\2c 255\2c 255\2c 0\.4\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_2px_12px_rgba\(255\2c 255\2c 255\2c 0\.4\)\]{--tw-drop-shadow:drop-shadow(0 2px 12px hsla(0,0%,100%,.4))}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06))}.drop-shadow-md,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.file\:mr-2::file-selector-button{margin-right:.5rem}.file\:rounded-md::file-selector-button{border-radius:.375rem}.file\:border-0::file-selector-button{border-width:0}.file\:bg-teal-700::file-selector-button{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1))}.file\:px-3::file-selector-button{padding-left:.75rem;padding-right:.75rem}.file\:py-1::file-selector-button{padding-top:.25rem;padding-bottom:.25rem}.file\:text-xs::file-selector-button{font-size:.75rem;line-height:1rem}.file\:text-white::file-selector-button{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:bg-\[\#1E3E62\]:hover{--tw-bg-opacity:1;background-color:rgb(30 62 98/var(--tw-bg-opacity,1))}.hover\:bg-\[\#d62839\]:hover{--tw-bg-opacity:1;background-color:rgb(214 40 57/var(--tw-bg-opacity,1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-orange-500:hover{--tw-bg-opacity:1;background-color:rgb(249 115 22/var(--tw-bg-opacity,1))}.hover\:bg-red-900:hover{--tw-bg-opacity:1;background-color:rgb(127 29 29/var(--tw-bg-opacity,1))}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-teal-500:hover{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.hover\:text-red-300:hover{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:file\:bg-teal-600::file-selector-button:hover{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.focus\:border-amber-400:focus{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.focus\:border-teal-400:focus{--tw-border-opacity:1;border-color:rgb(45 212 191/var(--tw-border-opacity,1))}.focus\:border-teal-500:focus{--tw-border-opacity:1;border-color:rgb(20 184 166/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:hover\:text-slate-300:hover:disabled{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:h-16{height:4rem}.sm\:w-16{width:4rem}.sm\:min-w-\[15rem\]{min-width:15rem}.sm\:gap-4{gap:1rem}.sm\:whitespace-nowrap{white-space:nowrap}.sm\:p-4{padding:1rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:pr-96{padding-right:24rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:h-20{height:5rem}.md\:w-20{width:5rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}}@media (min-width:1024px){.lg\:order-none{order:0}.lg\:col-span-10{grid-column:span 10/span 10}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:grid{display:grid}.lg\:hidden{display:none}.lg\:w-auto{width:auto}.lg\:grid-cols-18{grid-template-columns:repeat(18,minmax(0,1fr))}.lg\:grid-cols-\[minmax\(0\2c 1fr\)_auto_minmax\(0\2c 1fr\)\]{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.lg\:justify-start{justify-content:flex-start}.lg\:justify-end{justify-content:flex-end}.lg\:gap-3{gap:.75rem}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}.lg\:text-5xl{font-size:3rem;line-height:1}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width:1280px){.xl\:h-24{height:6rem}.xl\:min-h-\[7\.5rem\]{min-height:7.5rem}.xl\:w-24{width:6rem}.xl\:gap-8{gap:2rem}.xl\:px-4{padding-left:1rem;padding-right:1rem}.xl\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.xl\:text-3xl{font-size:1.875rem;line-height:2.25rem}.xl\:text-5xl{font-size:3rem;line-height:1}.xl\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:1536px){.\32xl\:h-14{height:3.5rem}.\32xl\:h-28{height:7rem}.\32xl\:w-14{width:3.5rem}.\32xl\:w-28{width:7rem}.\32xl\:w-32{width:8rem}.\32xl\:text-4xl{font-size:2.25rem;line-height:2.5rem}.\32xl\:text-base{font-size:1rem;line-height:1.5rem}.\32xl\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style>
 
     <style>
+        /* 1920 px ve üzeri ekranlarda tüm arayüz (rem tabanlı) ekranla birlikte büyür: 4K'da yazılar küçük kalmaz */
+        html { font-size: max(16px, 0.8334vw); }
+
+        /* Dar ekranlarda (tablet/telefon) tek sütun: sayfa kaydırılabilir, içerik kırpılmaz */
+        @media (max-width: 1023px) {
+            html, body { height: auto !important; min-height: 100vh; min-height: 100dvh; }
+            body { overflow-x: hidden !important; overflow-y: auto !important; width: 100% !important;
+                   padding-left: max(0.625rem, env(safe-area-inset-left)); padding-right: max(0.625rem, env(safe-area-inset-right)); padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+            main { overflow: visible !important; flex: none !important; }
+            main > section { height: auto !important; }
+            /* Slayt alanı: sabit 16:10 oran (enerji slaytı kendi yüksekliğini belirler) */
+            #slide-viewer-container { flex: none !important; height: auto !important; aspect-ratio: 16 / 10; }
+            #slide-viewer-container.slide-auto-height { aspect-ratio: auto; }
+            /* Listeler dar ekranda tam görünür (kendi içinde kaydırma yok) */
+            #duty-viewport, #news-feed-container { flex: none !important; }
+        }
+        body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+        /* Enerji slaydı, dar ekran düzeni: kartlar alt alta, öneriler tek sütun; yükseklik içeriğe göre */
+        .en-root.en-narrow { position: relative; inset: auto; height: auto; overflow: visible; padding: .7em; gap: .6em; }
+        .en-narrow .en-cards { grid-template-columns: 1fr; flex: none; }
+        .en-narrow .en-banner { flex: none; flex-direction: column; align-items: stretch; }
+        .en-narrow .en-compare { justify-content: space-around; }
+        .en-narrow .en-status { max-width: none; }
+        .en-narrow .en-status-desc { max-width: none; }
+        .en-narrow .en-tips { flex: none; }
+        .en-narrow .en-tips-grid { grid-template-columns: 1fr; }
+        .en-narrow .en-item-value { font-size: 1.05em; }
+        .en-narrow .en-head { font-size: 1.15em; }
+
         body {
             font-family: 'Inter', system-ui, sans-serif;
             background-color: #0A1128;
@@ -174,39 +258,39 @@
         </button>
     </div>
 
-    <header class="bg-[#0B192C] rounded-xl px-3 py-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-2 border-[#1E3E62] shadow-xl shrink-0 relative">
+    <header class="bg-[#0B192C] rounded-xl px-3 py-2 flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 lg:gap-3 border-2 border-[#1E3E62] shadow-xl shrink-0 relative">
 
         <!-- Sol alan: başlığın tam ortada kalmasını sağlar; tarayıcı destekliyorsa "Uygulama Olarak Yükle" butonu burada çıkar -->
-        <div class="flex items-center">
+        <div class="order-3 lg:order-none flex items-center justify-center lg:justify-start w-full lg:w-auto">
             <button id="pwa-install-btn" onclick="installApp()" class="hidden inline-flex items-center gap-2 bg-[#E63946] hover:bg-[#d62839] text-white text-xs xl:text-sm font-extrabold px-3 py-2 xl:px-4 xl:py-2.5 rounded-xl shadow-lg transition active:scale-95">
                 <i class="fa-solid fa-download"></i>
-                <span>Uygulama Olarak Yükle</span>
+                <span id="pwa-install-text">Uygulama Olarak Yükle</span>
             </button>
         </div>
 
         <!-- ORTALANMIŞ OKUL ADI VE YANLARINDAKİ LOGOLAR -->
-        <div class="flex items-center justify-center text-center gap-4 xl:gap-8">
+        <div class="order-1 lg:order-none flex items-center justify-center text-center gap-3 sm:gap-4 xl:gap-8 w-full lg:w-auto">
             <!-- Sol Logo -->
-            <div id="left-logo-display" class="logo-box w-16 h-16 md:w-20 md:h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 bg-[#E63946] border-2 border-white rounded-full flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+            <div id="left-logo-display" class="logo-box w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 bg-[#E63946] border-2 border-white rounded-full flex items-center justify-center shadow-md shrink-0 overflow-hidden">
                 <i id="left-logo-icon" class="fa-solid fa-graduation-cap text-3xl md:text-4xl xl:text-5xl text-white"></i>
                 <img id="left-logo-img" class="w-full h-full object-contain hidden" alt="Sol Logo" decoding="async">
             </div>
 
             <!-- Okul Adı -->
-            <h1 id="app-school-name" class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold title-oswald tracking-wider text-white drop-shadow-md whitespace-nowrap">
+            <h1 id="app-school-name" class="text-xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold title-oswald tracking-wider text-white drop-shadow-md sm:whitespace-nowrap">
                 BAFRA FEN LİSESİ
             </h1>
 
             <!-- Sağ Logo -->
-            <div id="right-logo-display" class="logo-box w-16 h-16 md:w-20 md:h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 bg-[#E63946] border-2 border-white rounded-full flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+            <div id="right-logo-display" class="logo-box w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 bg-[#E63946] border-2 border-white rounded-full flex items-center justify-center shadow-md shrink-0 overflow-hidden">
                 <i id="right-logo-icon" class="fa-solid fa-graduation-cap text-3xl md:text-4xl xl:text-5xl text-white"></i>
                 <img id="right-logo-img" class="w-full h-full object-contain hidden" alt="Sağ Logo" decoding="async">
             </div>
         </div>
 
         <!-- Sağ: Saat ve Tarih Kutusu -->
-        <div class="flex items-center justify-end">
-            <div class="flex flex-col items-center justify-center text-center bg-[#0A1128] px-5 py-2.5 rounded-2xl border-2 border-[#E63946] shadow-[0_0_15px_rgba(230,57,70,0.3)] min-w-[210px] sm:min-w-[240px]">
+        <div class="order-2 lg:order-none flex items-center justify-center lg:justify-end w-full lg:w-auto">
+            <div class="flex flex-col items-center justify-center text-center bg-[#0A1128] px-5 py-2.5 rounded-2xl border-2 border-[#E63946] shadow-[0_0_15px_rgba(230,57,70,0.3)] min-w-[13rem] sm:min-w-[15rem]">
                 <div id="live-clock" class="text-3xl sm:text-4xl lg:text-5xl font-black font-mono text-white tracking-wider leading-none drop-shadow-[0_2px_12px_rgba(255,255,255,0.4)] whitespace-nowrap">
                     00:00:00
                 </div>
@@ -217,8 +301,13 @@
         </div>
     </header>
 
+    <!-- Dar ekranlarda (telefon/tablet) ayarlara erişim: yüzen düğme -->
+    <button id="mobile-settings-btn" onclick="requestAdminOpen()" aria-label="Ayarlar" class="lg:hidden fixed z-[90] w-12 h-12 rounded-full bg-[#E63946] text-white shadow-2xl border-2 border-white flex items-center justify-center text-lg active:scale-95 transition" style="right:max(1rem, env(safe-area-inset-right)); bottom:max(1rem, env(safe-area-inset-bottom))">
+        <i class="fa-solid fa-gear"></i>
+    </button>
+
     <div id="custom-context-menu" class="fixed z-[100] hidden bg-[#0B192C] border border-[#1E3E62] rounded-xl shadow-2xl overflow-hidden min-w-[200px] text-xs font-semibold py-1">
-        <button onclick="openAdminModal(); hideContextMenu();" class="w-full text-left px-4 py-2.5 hover:bg-[#1E3E62] text-white flex items-center space-x-2 border-b border-slate-800 transition">
+        <button onclick="requestAdminOpen(); hideContextMenu();" class="w-full text-left px-4 py-2.5 hover:bg-[#1E3E62] text-white flex items-center space-x-2 border-b border-slate-800 transition">
             <i class="fa-solid fa-gear text-[#E63946]"></i>
             <span>Ayarlar Paneli (A)</span>
         </button>
@@ -240,6 +329,7 @@
                         <i class="fa-solid fa-user-shield text-sm text-[#E63946]"></i>
                         <h2 class="font-black text-xs sm:text-sm tracking-wide uppercase title-oswald">NÖBETÇİ ÖĞRETMEN</h2>
                     </div>
+                    <span id="duty-day-label" class="text-[11px] font-black bg-[#E63946] text-white px-2 py-0.5 rounded tracking-wide"></span>
                 </div>
 
                 <!-- Duty Personnel List -->
@@ -281,7 +371,7 @@
         </section>
 
         <!-- CENTER COLUMN (10 COLS out of 18) - MAIN SLIDE CAROUSEL -->
-        <section class="col-span-1 lg:col-span-10 flex flex-col h-full min-h-0 bg-[#F8F9FA] border-2 border-[#1E3E62] rounded-xl overflow-hidden shadow-2xl relative">
+        <section class="order-first lg:order-none col-span-1 lg:col-span-10 flex flex-col h-full min-h-0 bg-[#F8F9FA] border-2 border-[#1E3E62] rounded-xl overflow-hidden shadow-2xl relative">
 
             <!-- Slide Viewer Container -->
             <div id="slide-viewer-container" class="flex-1 w-full h-full bg-[#0A1128] flex items-center justify-center overflow-hidden relative">
@@ -350,7 +440,7 @@
             <div class="bg-slate-950 p-4 border-b border-slate-800 flex justify-between items-center">
                 <div class="flex items-center space-x-2">
                     <i class="fa-solid fa-sliders text-amber-400 text-lg"></i>
-                    <h3 class="text-lg font-bold text-white title-oswald tracking-wide">PANO YÖNETİM VE AYARLAR PANELİ</h3>
+                    <h3 class="text-sm sm:text-lg font-bold text-white title-oswald tracking-wide">PANO YÖNETİM VE AYARLAR PANELİ</h3>
                 </div>
                 <button onclick="cancelAdminModal()" class="text-slate-400 hover:text-white transition">
                     <i class="fa-solid fa-xmark text-xl"></i>
@@ -358,28 +448,28 @@
             </div>
 
             <!-- Modal Tab Navigation -->
-            <div class="flex border-b border-slate-800 bg-slate-950/50 px-4 text-xs font-bold">
-                <button onclick="switchTab('general')" id="tab-btn-general" class="tab-btn px-4 py-3 border-b-2 border-teal-500 text-teal-300 flex items-center space-x-2">
+            <div id="tab-bar" class="flex border-b border-slate-800 bg-slate-950/50 px-2 sm:px-4 text-xs font-bold overflow-x-auto whitespace-nowrap shrink-0">
+                <button onclick="switchTab('general')" id="tab-btn-general" class="tab-btn shrink-0 px-3 sm:px-4 py-3 border-b-2 border-teal-500 text-teal-300 flex items-center space-x-2">
                     <i class="fa-solid fa-gear"></i>
                     <span>Genel Ayarlar</span>
                 </button>
-                <button onclick="switchTab('slides')" id="tab-btn-slides" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
+                <button onclick="switchTab('slides')" id="tab-btn-slides" class="tab-btn shrink-0 px-3 sm:px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
                     <i class="fa-solid fa-images"></i>
                     <span>Slayt Gösterisi</span>
                 </button>
-                <button onclick="switchTab('duty')" id="tab-btn-duty" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
+                <button onclick="switchTab('duty')" id="tab-btn-duty" class="tab-btn shrink-0 px-3 sm:px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
                     <i class="fa-solid fa-user-shield"></i>
                     <span>Nöbet Programı</span>
                 </button>
-                <button onclick="switchTab('news')" id="tab-btn-news" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
+                <button onclick="switchTab('news')" id="tab-btn-news" class="tab-btn shrink-0 px-3 sm:px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
                     <i class="fa-solid fa-newspaper"></i>
                     <span>Duyuru & Haberler</span>
                 </button>
-                <button onclick="switchTab('energy')" id="tab-btn-energy" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
+                <button onclick="switchTab('energy')" id="tab-btn-energy" class="tab-btn shrink-0 px-3 sm:px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
                     <i class="fa-solid fa-bolt"></i>
                     <span>Enerji Takip</span>
                 </button>
-                <button onclick="switchTab('sync')" id="tab-btn-sync" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
+                <button onclick="switchTab('sync')" id="tab-btn-sync" class="tab-btn shrink-0 px-3 sm:px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2">
                     <i class="fa-solid fa-cloud"></i>
                     <span>Eşitleme</span>
                 </button>
@@ -437,6 +527,18 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Hedef Tarih & Saat (YKS)</label>
                             <input type="datetime-local" id="cfg-exam-date" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-white font-bold focus:border-teal-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Ayarlar şifresi (PIN): bu bilgisayara özeldir, anında geçerli olur -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 space-y-2">
+                        <div class="text-xs font-bold text-teal-400 uppercase tracking-wider"><i class="fa-solid fa-lock mr-1.5"></i>Ayarlar Şifresi (PIN)</div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">PIN belirlerseniz ayarlar penceresi her açılışta PIN sorar. 5 hatalı denemeden sonra 60 saniye kilitlenir. PIN yalnızca bu bilgisayar için geçerlidir (yedeğe ve buluta girmez); diğer bilgisayarlarda ayrıca belirleyin.</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="password" id="cfg-pin-new" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="Yeni PIN (4-8 rakam)" class="bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-white focus:outline-none focus:border-teal-400">
+                            <button onclick="saveAdminPin()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition">PIN'i Kaydet</button>
+                            <button id="cfg-pin-remove" onclick="removeAdminPin()" class="hidden bg-slate-800 hover:bg-red-900 text-red-300 font-bold px-3 py-1.5 rounded-lg text-xs transition">PIN'i Kaldır</button>
+                            <span id="pin-status" class="text-xs font-bold text-slate-300"></span>
                         </div>
                     </div>
                 </div>
@@ -693,25 +795,36 @@
             </div>
 
             <!-- Modal Footer Controls -->
-            <div class="bg-slate-950 p-4 border-t border-slate-800 flex justify-between items-center">
-                <div class="flex items-center space-x-2">
-                    
-                    <button onclick="exportData()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-lg transition">
+            <div class="bg-slate-950 p-3 sm:p-4 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2 shrink-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportData()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-lg transition whitespace-nowrap">
                         Yedek İndir (JSON)
                     </button>
-                    <button onclick="document.getElementById('import-file-input').click()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-lg transition">
+                    <button onclick="document.getElementById('import-file-input').click()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-lg transition whitespace-nowrap">
                         Yedek Yükle (JSON)
                     </button>
                     <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" onchange="importData(event)">
                 </div>
-                <div class="flex items-center space-x-3">
-                    <button onclick="cancelAdminModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-4 py-2 rounded-lg transition">
+                <div class="flex items-center gap-2 ml-auto">
+                    <button onclick="cancelAdminModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-4 py-2 rounded-lg transition whitespace-nowrap">
                         İptal
                     </button>
-                    <button onclick="saveAdminSettings()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black px-5 py-2 rounded-lg transition shadow-lg">
+                    <button onclick="saveAdminSettings()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black px-4 sm:px-5 py-2 rounded-lg transition shadow-lg whitespace-nowrap">
                         Kaydet ve Uygula
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Uygulama içi diyalog: tarayıcının alert/confirm/prompt pencereleri yerine kullanılır (tam ekrandan çıkarmaz) -->
+    <div id="ui-dialog" class="hidden fixed inset-0 z-[400] flex items-center justify-center bg-slate-950/80 p-4" role="dialog" aria-modal="true">
+        <div class="w-full max-w-md bg-slate-900 border border-teal-700/60 rounded-2xl shadow-2xl p-5 space-y-4">
+            <div id="ui-dialog-message" class="text-sm text-slate-100 leading-relaxed whitespace-pre-line"></div>
+            <input id="ui-dialog-input" type="text" autocomplete="off" class="hidden w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm text-white focus:outline-none focus:border-teal-400">
+            <div class="flex justify-end gap-2">
+                <button id="ui-dialog-cancel" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-4 py-2 rounded-lg transition">İptal</button>
+                <button id="ui-dialog-ok" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-extrabold px-4 py-2 rounded-lg transition">Tamam</button>
             </div>
         </div>
     </div>
@@ -721,6 +834,7 @@
            SABİTLER
            ============================================================ */
         const STORAGE_KEY = "bfl_lcd_dashboard_data";
+        const SCHEMA_VERSION = 2;                       // veri şeması sürümü: göçler yalnızca bu sürümden eski kayıtlarda, bir kez çalışır
         const BACKUP_APP_ID = "bafra-fen-lisesi-lcd-pano";
         const MARQUEE_SPEED = 130;                 // px / saniye (yazı uzunluğundan bağımsız sabit hız)
         const NEWS_REFRESH_MS = 15 * 60 * 1000;
@@ -735,6 +849,7 @@
         const FIT_CLASSES = { contain: "object-contain", cover: "object-cover", fill: "object-fill" };
 
         const DEFAULT_DATA = {
+            schemaVersion: SCHEMA_VERSION,
             schoolName: "BAFRA FEN LİSESİ",
             leftLogoData: "",
             rightLogoData: "",
@@ -802,8 +917,10 @@
         let appData = {};
         let currentSlideIndex = 0;
         let slideTimer = null;
+        let newsFeedOk = null;           // TRT akışının son denemesi: true = canlı, false = alınamadı, null = henüz denenmedi
         let newsAnim = null;             // Haber listesinin kayma animasyonu
         let dutyAnim = null;             // Nöbetçi öğretmen listesinin kayma animasyonu
+        let slideDeadline = 0;           // Sıradaki slayt geçişinin beklenen zamanı (bekçi için)
         let energyObserver = null;       // Enerji slaytını kutuya göre ölçekleyen gözlemci
         let renderedSlideKey = "";
         let activeSlidesJson = "";       // Gösteride şu an çalışan slayt listesi (değişiklik tespiti için)
@@ -840,6 +957,192 @@
             return /^https?:\/\//i.test(u) ? u : "https://" + u;
         }
 
+
+        /* ============================================================
+           AYARLAR ŞİFRESİ (PIN)
+           PIN düz metin olarak saklanmaz: rastgele tuz + SHA-256. Bu bir caydırıcıdır (öğrencilerin ayarlara girmesini engeller);
+           tarayıcı geliştirici araçlarını bilen biri için güvenlik sınırı değildir.
+           ============================================================ */
+        const PIN_KEY = "bfl_lcd_pin";
+        const PIN_LOCK_KEY = "bfl_lcd_pin_lock";
+        const PIN_MAX_FAILS = 5;
+        const PIN_LOCK_MS = 60 * 1000;
+
+        // Tarayıcının SHA-256'sı yoksa (güvenli olmayan bağlam) kullanılan yedek uygulama
+        function sha256Fallback(message) {
+            const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+                0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+                0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+                0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+            const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+            const bytes = Array.from(new TextEncoder().encode(message));
+            const bitLen = bytes.length * 8;
+            bytes.push(0x80);
+            while (bytes.length % 64 !== 56) bytes.push(0);
+            for (let i = 7; i >= 0; i--) bytes.push(i >= 4 ? 0 : (bitLen >>> (i * 8)) & 0xff);
+            const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+            for (let off = 0; off < bytes.length; off += 64) {
+                const w = new Array(64);
+                for (let i = 0; i < 16; i++) w[i] = (bytes[off + 4 * i] << 24) | (bytes[off + 4 * i + 1] << 16) | (bytes[off + 4 * i + 2] << 8) | bytes[off + 4 * i + 3];
+                for (let i = 16; i < 64; i++) {
+                    const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+                    const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+                    w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+                }
+                let [a, b, c, d, e, f, g, h] = H;
+                for (let i = 0; i < 64; i++) {
+                    const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+                    const ch = (e & f) ^ (~e & g);
+                    const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+                    const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+                    const maj = (a & b) ^ (a & c) ^ (b & c);
+                    const t2 = (S0 + maj) | 0;
+                    h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+                }
+                H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+                H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+            }
+            return H.map((x) => (x >>> 0).toString(16).padStart(8, "0")).join("");
+        }
+
+        async function sha256Hex(text) {
+            if (window.crypto && crypto.subtle) {
+                try {
+                    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+                    return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+                } catch (e) { /* yedek uygulamaya geç */ }
+            }
+            return sha256Fallback(text);
+        }
+
+        function getPinConfig() {
+            try {
+                const c = JSON.parse(localStorage.getItem(PIN_KEY));
+                return c && c.salt && c.hash ? c : null;
+            } catch (e) { return null; }
+        }
+
+        const getPinLock = () => { try { return JSON.parse(localStorage.getItem(PIN_LOCK_KEY)) || { fails: 0, until: 0 }; } catch (e) { return { fails: 0, until: 0 }; } };
+        const setPinLock = (v) => { try { localStorage.setItem(PIN_LOCK_KEY, JSON.stringify(v)); } catch (e) { /* yoksay */ } };
+
+        // PIN doğrulanırsa true. Hatalı denemeler sayılır; 5. hatada 60 sn kilitlenir (kilit sayfa yenilenince de sürer)
+        async function askPin(cfg) {
+            for (;;) {
+                const lock = getPinLock();
+                if (lock.until > Date.now()) {
+                    await uiAlert(`Çok fazla hatalı deneme. Lütfen ${Math.ceil((lock.until - Date.now()) / 1000)} saniye sonra tekrar deneyin.`);
+                    return false;
+                }
+                const entered = await uiPrompt("Ayarlar için PIN girin:", "", { password: true, numeric: true, maxLength: 8, okText: "Giriş" });
+                if (entered === null) return false;
+                if (await sha256Hex(cfg.salt + ":" + entered) === cfg.hash) { setPinLock({ fails: 0, until: 0 }); return true; }
+
+                const fails = (lock.fails || 0) + 1;
+                if (fails >= PIN_MAX_FAILS) {
+                    setPinLock({ fails: 0, until: Date.now() + PIN_LOCK_MS });
+                    await uiAlert("5 kez hatalı PIN girildi. Ayarlar 60 saniye boyunca kilitlendi.");
+                    return false;
+                }
+                setPinLock({ fails, until: 0 });
+                await uiAlert(`Hatalı PIN. Kalan deneme hakkı: ${PIN_MAX_FAILS - fails}`);
+            }
+        }
+
+        // Ayarlar penceresinin tek giriş noktası (A tuşu ve sağ tık menüsü buradan geçer)
+        async function requestAdminOpen() {
+            if (isAdminOpen() || isUiDialogOpen()) return;
+            const cfg = getPinConfig();
+            if (cfg && !(await askPin(cfg))) return;
+            openAdminModal();
+        }
+
+        function renderPinUi() {
+            const has = !!getPinConfig();
+            const rm = $("cfg-pin-remove");
+            if (rm) rm.classList.toggle("hidden", !has);
+            const st = $("pin-status");
+            if (st) { st.textContent = has ? "PIN açık" : "PIN kapalı"; st.className = "text-xs font-bold " + (has ? "text-emerald-400" : "text-slate-400"); }
+            const inp = $("cfg-pin-new");
+            if (inp) inp.value = "";
+        }
+
+        async function saveAdminPin() {
+            const pin = ($("cfg-pin-new").value || "").trim();
+            if (!/^\d{4,8}$/.test(pin)) { uiAlert("PIN 4 ile 8 rakamdan oluşmalıdır."); return; }
+            const salt = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+            try { localStorage.setItem(PIN_KEY, JSON.stringify({ salt, hash: await sha256Hex(salt + ":" + pin) })); }
+            catch (e) { uiAlert("PIN kaydedilemedi."); return; }
+            setPinLock({ fails: 0, until: 0 });
+            renderPinUi();
+            showToast("PIN kaydedildi. Ayarlar penceresi bundan sonra PIN soracak.");
+        }
+
+        async function removeAdminPin() {
+            if (!(await uiConfirm("Ayarlar PIN'i kaldırılsın mı? Bundan sonra ayarlar şifresiz açılır.", { okText: "PIN'i kaldır" }))) return;
+            try { localStorage.removeItem(PIN_KEY); localStorage.removeItem(PIN_LOCK_KEY); } catch (e) { /* yoksay */ }
+            renderPinUi();
+            showToast("PIN kaldırıldı.");
+        }
+
+        // ---- Uygulama içi diyaloglar (Promise döndürür; sırayla gösterilir) ----
+        let uiDialogChain = Promise.resolve();
+        function uiDialog(opts) {
+            const run = () => new Promise((resolve) => {
+                const box = $("ui-dialog"), input = $("ui-dialog-input"), ok = $("ui-dialog-ok"), cancel = $("ui-dialog-cancel");
+                $("ui-dialog-message").textContent = opts.message || "";
+                input.classList.toggle("hidden", !opts.input);
+                input.type = opts.password ? "password" : "text";
+                input.inputMode = opts.numeric ? "numeric" : "text";
+                input.maxLength = opts.maxLength || 200;
+                input.value = opts.value || "";
+                ok.textContent = opts.okText || "Tamam";
+                cancel.textContent = opts.cancelText || "İptal";
+                cancel.classList.toggle("hidden", opts.showCancel === false);
+                box.classList.remove("hidden");
+                const previous = document.activeElement;
+                (opts.input ? input : ok).focus();
+
+                const done = (accepted) => {
+                    box.classList.add("hidden");
+                    ok.onclick = cancel.onclick = null;
+                    document.removeEventListener("keydown", onKey, true);
+                    if (previous && previous.focus) { try { previous.focus(); } catch (e) { /* yoksay */ } }
+                    resolve({ ok: accepted, value: input.value });
+                };
+                const onKey = (e) => {
+                    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); done(false); }
+                    else if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); done(true); }
+                };
+                document.addEventListener("keydown", onKey, true);
+                ok.onclick = () => done(true);
+                cancel.onclick = () => done(false);
+            });
+            const p = uiDialogChain.then(run);
+            uiDialogChain = p.catch(() => {});
+            return p;
+        }
+        const uiAlert = (message) => uiDialog({ message, showCancel: false }).then(() => undefined);
+        const uiConfirm = (message, o = {}) => uiDialog({ message, okText: o.okText, cancelText: o.cancelText }).then((r) => r.ok);
+        const uiPrompt = (message, value = "", o = {}) => uiDialog(Object.assign({ message, input: true, value }, o)).then((r) => (r.ok ? r.value : null));
+        const isUiDialogOpen = () => { const d = $("ui-dialog"); return !!d && !d.classList.contains("hidden"); };
+
+        // Ekranın altında kısa süre görünen bilgi mesajı
+        function showToast(message, ms = 7000) {
+            const old = document.getElementById("app-toast");
+            if (old) old.remove();
+            const el = document.createElement("div");
+            el.id = "app-toast";
+            el.textContent = message;
+            el.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:min(720px,92vw);z-index:9999;background:#0f172a;color:#f1f5f9;border:1px solid #14b8a6;border-radius:12px;padding:12px 18px;font:600 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);text-align:center";
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), ms);
+        }
+
+        // Dar ekran (telefon / küçük tablet) düzeni mi?
+        const isMobileLayout = () => window.matchMedia("(max-width: 1023px)").matches;
+        // Kayan yazı boyut çarpanı: dar ekranlarda 60 px'lik yazı çok büyük kalır
+        const mobileFactor = () => (window.innerWidth < 640 ? 0.4 : (window.innerWidth < 1024 ? 0.65 : 1));
+
         function isAdminOpen() {
             return !$("admin-modal").classList.contains("hidden");
         }
@@ -856,15 +1159,17 @@
             initClock();
             loadWeather();
             renderNewsFeed();
+            updateNewsBadge();
             fetchLiveNews();
             startSlideShow();
             setupKeyboardShortcuts();
             setupContextMenu();
 
+            setInterval(slideWatchdog, 15000);
             setInterval(fetchLiveNews, NEWS_REFRESH_MS);
             setInterval(loadWeather, WEATHER_REFRESH_MS);
 
-            window.addEventListener("resize", debounce(() => { buildMarquee(); setupNewsScroll(); setupDutyScroll(); updateCursorVisibility(); }, 250));
+            window.addEventListener("resize", debounce(() => { buildMarquee(); setupNewsScroll(); setupDutyScroll(); updateCursorVisibility(); syncFullscreenPrompt(); }, 250));
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildMarquee(); setupNewsScroll(); setupDutyScroll(); });
             document.addEventListener("fullscreenchange", onFullscreenChange);
 
@@ -893,9 +1198,10 @@
             });
 
             // Açılışta otomatik dene; tarayıcı izin vermezse uyarı gösterilir
-            if (root.requestFullscreen) {
-                root.requestFullscreen().catch(() => overlay.classList.remove("hidden"));
+            if (root.requestFullscreen && !isMobileLayout()) {
+                root.requestFullscreen().then(() => syncFullscreenPrompt()).catch(() => syncFullscreenPrompt());
             }
+            syncFullscreenPrompt();       // F11 / kiosk / uygulama tam ekranıyla açıldıysa uyarı hiç gösterilmez
         }
 
         // Tam ekran mı? (Tarayıcı tam ekran API'si, uygulama tam ekran modu veya F11 ile pencere = ekran boyutu)
@@ -916,24 +1222,23 @@
         function onFullscreenChange() {
             updateFullscreenMenuLabel();
             updateCursorVisibility();
-            const overlay = $("fullscreen-overlay-prompt");
-            const isFullscreen = !!document.fullscreenElement;
-            if (!isFullscreen) hideContextMenu();
-            // Ayarlar penceresi açıkken (örn. dosya seçme penceresi tam ekranı bozduğunda) uyarı gösterilmez;
-            // pencere kapanınca durum yeniden kontrol edilir (checkFullscreenPrompt)
-            overlay.classList.toggle("hidden", isFullscreen || isAdminOpen());
+            if (!isFullscreenNow()) hideContextMenu();
+            syncFullscreenPrompt();
         }
 
-        // Tam ekranda değilsek uyarıyı göster, tam ekrandaysak gizle (ayarlar penceresi kapandığında çağrılır)
-        function checkFullscreenPrompt() {
+        // Uyarı: tam ekranda DEĞİLSEK (API tam ekranı, F11, kiosk ya da uygulama tam ekranı hepsi "tam ekran" sayılır) gösterilir.
+        // Ayarlar penceresi açıkken (örn. dosya seçme penceresi tam ekranı bozduğunda) gösterilmez; pencere kapanınca yeniden kontrol edilir.
+        function syncFullscreenPrompt() {
             const overlay = $("fullscreen-overlay-prompt");
             if (!overlay || !document.documentElement.requestFullscreen) return;
-            overlay.classList.toggle("hidden", !!document.fullscreenElement);
+            // Telefon/dar ekranda "tam ekran" uyarısı anlamsız: hiç gösterilmez
+            overlay.classList.toggle("hidden", isFullscreenNow() || isAdminOpen() || isMobileLayout());
         }
+        const checkFullscreenPrompt = syncFullscreenPrompt;
 
         function requestInitialFullscreen() {
             const root = document.documentElement;
-            if (document.fullscreenElement) {
+            if (isFullscreenNow()) {
                 $("fullscreen-overlay-prompt").classList.add("hidden");
             } else if (root.requestFullscreen) {
                 // Uyarı, tam ekrana gerçekten geçilince ('fullscreenchange') kapanır
@@ -977,12 +1282,14 @@
             }
 
             document.addEventListener("contextmenu", (e) => {
+                if (isMobileLayout()) return;        // dokunmatik/dar ekranda uzun basmada menü açılmaz (yüzen ayar düğmesi var)
                 // Form alanlarında ve ayar panelinde tarayıcının kendi menüsü (yapıştır vb.) çalışsın
                 if (e.target.closest("input, textarea, select, #admin-modal")) return;
                 show(e);
             });
 
             document.addEventListener("click", (e) => {
+                if (isMobileLayout()) return;        // dar ekranda ekrana dokunmak menü açmaz
                 if (e.target.closest("#custom-context-menu")) return;
                 if (!menu.classList.contains("hidden")) { hideContextMenu(); return; }
                 if (e.target.closest("button, input, textarea, select, a, #admin-modal, #fullscreen-overlay-prompt")) return;
@@ -1001,7 +1308,7 @@
            ============================================================ */
         function setupKeyboardShortcuts() {
             document.addEventListener("keydown", (e) => {
-                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                if (e.ctrlKey || e.metaKey || e.altKey || isUiDialogOpen()) return;
 
                 if (e.key === "Escape") {
                     hideContextMenu();
@@ -1012,7 +1319,7 @@
                 // Form alanlarında yazarken kısayollar çalışmasın (örn. "f" yazınca tam ekrana geçmesin)
                 if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
 
-                if ((e.key === "a" || e.key === "A") && !isAdminOpen()) openAdminModal();
+                if ((e.key === "a" || e.key === "A") && !isAdminOpen()) requestAdminOpen();
                 if (e.key === "f" || e.key === "F") toggleFullScreen();
             });
         }
@@ -1028,6 +1335,67 @@
             "Pansiyon Öğrencileri İçi Etüt Saatleri Güncellendi"
         ];
 
+        // Kayıttan, yedekten ya da buluttan gelen HER veri bu tek fonksiyondan geçer: türleri düzeltir, bozuk öğeleri ayıklar, sınırları uygular.
+        function sanitizeData(src) {
+            const d = (src && typeof src === "object" && !Array.isArray(src)) ? src : {};
+            const hasSchema = Number(d.schemaVersion) >= SCHEMA_VERSION;     // bulut boş dizileri saklamaz: şemalı veride eksik dizi = boş dizi
+
+            const str = (v, max, def = "") => (typeof v === "string" ? v.slice(0, max) : (typeof v === "number" ? String(v).slice(0, max) : def));
+            const num = (v, min, max, def) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(Math.max(n, min), max) : def; };
+            const oneOf = (v, list, def) => (list.includes(v) ? v : def);
+            const img = (v) => (typeof v === "string" && /^(data:image\/|https?:\/\/)/i.test(v) ? v : "");
+            // Bulut, boşluklu dizileri {0:..,2:..} nesnesine çevirebilir; diziye geri dönüştürülür
+            const toArr = (v) => {
+                if (Array.isArray(v)) return v;
+                if (v && typeof v === "object") {
+                    const keys = Object.keys(v).filter((k) => /^\d+$/.test(k)).map(Number);
+                    if (!keys.length) return [];
+                    const out = new Array(Math.max(...keys) + 1).fill("");
+                    keys.forEach((k) => { out[k] = v[k]; });
+                    return out;
+                }
+                return null;
+            };
+            const list = (v, def) => { const a = toArr(v); return a !== null ? a : (hasSchema ? [] : clone(def)); };
+            const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+
+            const out = { schemaVersion: SCHEMA_VERSION };
+            out.schoolName = str(d.schoolName, 120, DEFAULT_DATA.schoolName);
+            out.leftLogoData = img(d.leftLogoData);
+            out.rightLogoData = img(d.rightLogoData);
+            out.marqueeText = str(d.marqueeText, 600, DEFAULT_DATA.marqueeText);
+            out.marqueeFontSize = num(d.marqueeFontSize, 12, 120, 60);
+            out.examTitle = str(d.examTitle, 80, DEFAULT_DATA.examTitle);
+            out.examDate = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(d.examDate || "")) ? String(d.examDate).slice(0, 16) : DEFAULT_DATA.examDate;
+
+            out.slides = list(d.slides, DEFAULT_DATA.slides).filter(isObj).slice(0, 50).map((sl, i) => ({
+                id: str(sl.id, 60, "") || ("s_" + Date.now() + "_" + i),
+                type: oneOf(sl.type, ["url", "image", "energy"], "url"),
+                title: str(sl.title, 120, "Slayt"),
+                url: str(sl.url, 2000, ""),
+                imageData: img(sl.imageData),
+                fitMode: oneOf(sl.fitMode, ["contain", "cover", "fill"], "contain"),
+                duration: num(sl.duration, 1, 3600, 10),
+                enableZoom: sl.enableZoom === true,
+                zoomScale: num(sl.zoomScale, 50, 300, 100),
+                enableShift: sl.enableShift === true,
+                offsetY: num(sl.offsetY, 0, 90, 0),
+                periodId: str(sl.periodId, 40, "latest") || "latest"
+            }));
+
+            out.dutyLocations = list(d.dutyLocations, DEFAULT_DATA.dutyLocations).slice(0, 20).map((v) => str(v, 60, ""));
+            const sched = isObj(d.dutySchedule) ? d.dutySchedule : {};
+            out.dutySchedule = {};
+            WEEKDAYS.forEach((day) => { out.dutySchedule[day] = (toArr(sched[day]) || []).map((v) => str(v, 300, "")); });
+
+            out.newsItems = list(d.newsItems, DEFAULT_DATA.newsItems).filter(isObj).slice(0, 30)
+                .map((n, i) => ({ id: str(n.id, 60, "") || ("n_" + Date.now() + "_" + i), title: str(n.title, 300, "").trim(), cat: str(n.cat, 40, "Duyuru") || "Duyuru" }))
+                .filter((n) => n.title);
+
+            out.energy = isObj(d.energy) ? d.energy : { periods: [] };    // dönemler normalizeEnergy() ile ayrıca doğrulanır
+            return out;
+        }
+
         function loadData() {
             let stored = null;
             let raw = null;
@@ -1039,48 +1407,37 @@
                 try { if (raw) localStorage.setItem(STORAGE_KEY + "_bozuk_kayit", raw); } catch (e2) { /* yoksay */ }
                 stored = null;
             }
+            if (!stored || typeof stored !== "object" || Array.isArray(stored)) stored = null;
 
-            appData = Object.assign(clone(DEFAULT_DATA), (stored && typeof stored === "object") ? stored : {});
+            // Göçler yalnızca şema sürümü olmayan (eski) kayıtlarda ve BİR KEZ çalışır; sonra şema sürümü kaydedilir
+            const needsMigration = !!stored && !(Number(stored.schemaVersion) >= SCHEMA_VERSION);
+            const preEnergy = needsMigration && stored.energy === undefined;
 
-            ["slides", "dutyLocations", "newsItems"].forEach((k) => {
-                if (!Array.isArray(appData[k])) appData[k] = clone(DEFAULT_DATA[k]);
-            });
-            if (!appData.dutySchedule || typeof appData.dutySchedule !== "object") {
-                appData.dutySchedule = clone(DEFAULT_DATA.dutySchedule);
-            }
-
-            // --- Enerji Takip verisi ---
+            appData = sanitizeData(stored || {});
             normalizeEnergy();
 
-            // --- Eski örnek verilerin temizlenmesi ---
-            let migrated = false;
+            if (needsMigration) {
+                // Enerji özelliğinden önce kaydedilmiş veride, gösteriye "Enerji Takip" slaytı eklenir
+                if (preEnergy && !appData.slides.some((sl) => sl.type === "energy")) {
+                    appData.slides.push(clone(DEFAULT_DATA.slides.find((sl) => sl.type === "energy")));
+                }
+                if (appData.examTitle === "2027 YKS SAYACI") appData.examTitle = DEFAULT_DATA.examTitle;
 
-            // Enerji özelliğinden önce kaydedilmiş veride bir kez, gösteriye "Enerji Takip" slaytı eklenir
-            if (stored && stored.energy === undefined && !appData.slides.some((sl) => sl.type === "energy")) {
-                appData.slides.push(clone(DEFAULT_DATA.slides.find((sl) => sl.type === "energy")));
-                migrated = true;
+                const entries = Object.values(appData.dutySchedule).flat().map((v) => String(v || "").trim()).filter(Boolean);
+                if (entries.length > 0 && entries.every((n) => LEGACY_STAFF.includes(n))) {
+                    appData.dutySchedule = clone(DEFAULT_DATA.dutySchedule);
+                }
+                appData.newsItems = appData.newsItems.filter((n) => !LEGACY_NEWS_TITLES.includes(n.title));
+                persist(false);
+            } else if (stored && raw !== JSON.stringify(appData)) {
+                // Kayıt (bulut/yedek/eski sürümden gelen) doğrulanmış biçime çevrilir; böylece "değişmedi" tespiti doğru çalışır
+                persist(false);
             }
-
-            if (appData.examTitle === "2027 YKS SAYACI") {
-                appData.examTitle = DEFAULT_DATA.examTitle;
-                migrated = true;
-            }
-
-            const entries = Object.values(appData.dutySchedule).flat().map((v) => String(v || "").trim()).filter(Boolean);
-            if (entries.length > 0 && entries.every((n) => LEGACY_STAFF.includes(n))) {
-                appData.dutySchedule = clone(DEFAULT_DATA.dutySchedule);
-                migrated = true;
-            }
-
-            const keptNews = appData.newsItems.filter((n) => !(n && LEGACY_NEWS_TITLES.includes(n.title)));
-            if (keptNews.length !== appData.newsItems.length) {
-                appData.newsItems = keptNews;
-                migrated = true;
-            }
-
-            if (migrated && stored) persist(false);
             applyGeneralData();
         }
+
+        // Yerel kayıttan sonra: sürümü artır ve buluta gönderimi planla
+        function afterLocalSave() { markDirty(); scheduleCloudPush(); }
 
         function persist(bump = true) {
             try {
@@ -1089,13 +1446,41 @@
                 // aksi halde tüm bilgisayarlar aynı veriyi boşuna tekrar indirirdi
                 const unchanged = localStorage.getItem(STORAGE_KEY) === json;
                 localStorage.setItem(STORAGE_KEY, json);
-                if (bump && !unchanged) { bumpLocalRev(); scheduleCloudPush(); }
+                if (bump && !unchanged) afterLocalSave();
                 return true;
             } catch (e) {
                 console.warn("Ayarlar kaydedilemedi:", e);
-                alert("Ayarlar tarayıcı belleğine kaydedilemedi (depolama dolu olabilir). Lütfen logoları küçültüp tekrar deneyin.");
+                uiAlert("Ayarlar tarayıcı belleğine kaydedilemedi (depolama dolu olabilir). Lütfen logoları küçültüp tekrar deneyin.");
                 return false;
             }
+        }
+
+        // Yalnızca belirtilen alanları kaydeder: panelde yazılıp henüz "Kaydet"e basılmamış diğer değişiklikler KALICI OLMAZ
+        function persistPartial(keys) {
+            let stored = null;
+            try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { stored = null; }
+            if (!stored || typeof stored !== "object" || Array.isArray(stored)) stored = { schemaVersion: SCHEMA_VERSION };
+
+            const copy = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+            let changed = false;
+            keys.forEach((k) => {
+                if (JSON.stringify(stored[k]) !== JSON.stringify(appData[k])) { stored[k] = copy(appData[k]); changed = true; }
+            });
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+            } catch (e) {
+                uiAlert("Veriler kaydedilemedi (tarayıcı depolaması dolu olabilir).");
+                return false;
+            }
+            // "İptal" bu alanları geri almasın, diğer değişiklikleri almaya devam etsin
+            if (adminSnapshot) {
+                const snap = JSON.parse(adminSnapshot);
+                keys.forEach((k) => { snap[k] = copy(appData[k]); });
+                adminSnapshot = JSON.stringify(snap);
+            }
+            if (changed) afterLocalSave();
+            return true;
         }
 
         // slides:true sadece slayt listesi değiştiyse verilir (iframe'ler gereksiz yere yeniden yüklenmez)
@@ -1166,9 +1551,10 @@
 
                     if (side === "left") appData.leftLogoData = result;
                     if (side === "right") appData.rightLogoData = result;
-                    saveData();
+                    persistPartial([side === "left" ? "leftLogoData" : "rightLogoData"]);   // yalnızca logo kalıcı olur
+                    applyGeneralData();
                 };
-                img.onerror = () => alert("Seçilen dosya görsel olarak okunamadı.");
+                img.onerror = () => uiAlert("Seçilen dosya görsel olarak okunamadı.");
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
@@ -1178,7 +1564,8 @@
         function resetLogo(side) {
             if (side === "left") appData.leftLogoData = "";
             if (side === "right") appData.rightLogoData = "";
-            saveData();
+            persistPartial([side === "left" ? "leftLogoData" : "rightLogoData"]);
+            applyGeneralData();
         }
 
         /* ============================================================
@@ -1187,12 +1574,15 @@
         function updateMarqueeFrameSize(fontSizePx) {
             const footer = $("footer-marquee-container");
             if (footer) {
-                const vPad = Math.max(6, Math.round(fontSizePx * 0.12));
+                const vPad = Math.max(5, Math.round(fontSizePx * rootScale() * mobileFactor() * 0.12));
                 footer.style.paddingTop = `${vPad}px`;
                 footer.style.paddingBottom = `${vPad}px`;
             }
             buildMarquee();
         }
+
+        // Kök yazı boyutunun 16px'e oranı (4K gibi büyük ekranlarda arayüzle birlikte ölçeklenir)
+        const rootScale = () => (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
 
         // Metin ekrandan kısa olsa bile boşluk kalmasın diye yeterince kopya üretir;
         // animasyon süresi, yazı genişliğine göre hesaplanır (hız her zaman aynı kalır).
@@ -1201,7 +1591,16 @@
             if (!track) return;
             const viewport = track.parentElement;
             const text = (appData.marqueeText || "").trim();
-            const fontSize = parseInt(appData.marqueeFontSize) || 60;
+            const scale = rootScale() * mobileFactor();                       // büyük ekranlarda yazı büyür, telefonda küçülür
+            const fontSize = (parseInt(appData.marqueeFontSize) || 60) * scale;
+
+            // Yeniden kurulumdan önce animasyonun ilerleme oranı alınır; böylece pencere boyutu değişince yazı başa sarmaz
+            let progress = 0;
+            const prevAnim = track.getAnimations ? track.getAnimations()[0] : null;
+            if (prevAnim && prevAnim.effect) {
+                const dur = prevAnim.effect.getComputedTiming().duration;
+                if (dur > 0) progress = ((prevAnim.currentTime || 0) % dur) / dur;
+            }
 
             track.innerHTML = "";
             if (!text) return;
@@ -1229,7 +1628,10 @@
             twin.setAttribute("aria-hidden", "true");
             track.appendChild(twin);
 
-            track.style.animationDuration = `${Math.max(8, (unitWidth * copies) / MARQUEE_SPEED)}s`;
+            const durationSec = Math.max(8, (unitWidth * copies) / (MARQUEE_SPEED * scale));
+            track.style.animationDuration = `${durationSec}s`;
+            const newAnim = track.getAnimations ? track.getAnimations()[0] : null;
+            if (newAnim && progress > 0) newAnim.currentTime = progress * durationSec * 1000;
         }
 
         function adjustMarqueeFontSize(delta) {
@@ -1257,6 +1659,7 @@
             let lastDateKey = -1;
 
             function tick() {
+              try {
                 const now = new Date();
 
                 setText(clockEl, `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`);
@@ -1280,8 +1683,12 @@
                     setText(sEl, pad2(totalSec % 60));
                 }
 
-                // Bir sonraki saniye başına hizalı çalış (zamanla kayma olmaz)
+              } catch (e) {
+                console.error("Saat güncellenemedi:", e);
+              } finally {
+                // Hata olsa bile saat durmaz; bir sonraki saniye başına hizalı çalışır (zamanla kayma olmaz)
                 setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+              }
             }
             tick();
         }
@@ -1293,8 +1700,19 @@
             const container = $("duty-list-container");
             if (!container) return;
 
-            let todayName = DAYS_FULL[new Date().getDay()];
-            if (!WEEKDAYS.includes(todayName)) todayName = "Pazartesi";
+            const todayName = DAYS_FULL[new Date().getDay()];
+            setText($("duty-day-label"), todayName);       // hangi günün listesi olduğu her zaman görünür
+
+            // Çizelge yalnızca Pazartesi-Cuma için girilir: hafta sonu başka bir günün listesi gösterilmez
+            if (!WEEKDAYS.includes(todayName)) {
+                container.innerHTML = `
+                    <div class="bg-white border-2 border-slate-300 rounded-xl p-4 text-center shadow-sm">
+                        <span class="block text-sm font-black text-[#1E3E62] uppercase tracking-wider mb-1">${escapeHtml(todayName)}</span>
+                        <span class="text-sm sm:text-base font-bold text-slate-600">Hafta sonu için nöbet çizelgesi bulunmuyor.</span>
+                    </div>`;
+                setupDutyScroll();
+                return;
+            }
 
             const locations = appData.dutyLocations || [];
             const dayStaff = (appData.dutySchedule && appData.dutySchedule[todayName]) || [];
@@ -1310,7 +1728,7 @@
                     <div class="bg-white border-2 border-slate-300 rounded-xl p-3 flex items-center justify-between shadow-sm">
                         <div class="min-w-0 flex-1">
                             <span class="block text-xs sm:text-sm font-black text-[#1E3E62] uppercase tracking-wider mb-0.5">${escapeHtml(loc)}</span>
-                            <span class="text-sm sm:text-base lg:text-lg font-black text-[#212529] line-clamp-2 break-words leading-tight">${escapeHtml(staff || "Atanmadı")}</span>
+                            <span class="text-sm sm:text-base lg:text-lg font-black text-[#212529] break-words leading-tight">${escapeHtml(staff || "Atanmadı")}</span>
                         </div>
                     </div>`;
             }).join("");
@@ -1323,7 +1741,7 @@
         function startSlideShow() {
             clearTimeout(slideTimer);
 
-            const slides = appData.slides || [];
+            const slides = Array.isArray(appData.slides) ? appData.slides : [];
             const container = $("slide-viewer-container");
             const bar = $("slide-progress-bar");
             activeSlidesJson = JSON.stringify(slides);
@@ -1333,31 +1751,47 @@
                 renderedSlideKey = "";
                 bar.style.transition = "none";
                 bar.style.width = "0%";
+                slideDeadline = 0;
                 return;
             }
 
-            if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+            let ms = 5000;           // bir hata olursa kısa süre sonra sıradaki slayta geçilir; döngü ASLA durmaz
+            try {
+                if (currentSlideIndex >= slides.length || currentSlideIndex < 0) currentSlideIndex = 0;
 
-            // Verisi olmayan enerji slaytlarını atla (boş ekran gösterilmesin)
-            const showable = slides.filter((sl) => sl.type !== "energy" || energyHasData(sl)).length;
-            let guard = 0;
-            while (guard < slides.length && slides[currentSlideIndex].type === "energy" && !energyHasData(slides[currentSlideIndex])) {
-                currentSlideIndex = (currentSlideIndex + 1) % slides.length;
-                guard++;
+                // Verisi olmayan enerji slaytlarını atla (boş ekran gösterilmesin)
+                const showable = slides.filter((sl) => sl.type !== "energy" || energyHasData(sl)).length;
+                let guard = 0;
+                while (guard < slides.length && slides[currentSlideIndex].type === "energy" && !energyHasData(slides[currentSlideIndex])) {
+                    currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+                    guard++;
+                }
+
+                const slide = slides[currentSlideIndex];
+
+                // Tek slayt varsa ve değişmediyse sayfayı her turda yeniden yükleme
+                const key = JSON.stringify(slide) + (slide.type === "energy" ? JSON.stringify(appData.energy) : "");
+                if (!(showable <= 1 && key === renderedSlideKey && container.firstChild)) {
+                    renderSlide(slide);
+                    renderedSlideKey = key;
+                }
+
+                ms = (parseInt(slide.duration) || 10) * 1000;
+                runProgressBar(bar, ms);
+            } catch (e) {
+                console.error("Slayt gösterilemedi, sıradakine geçiliyor:", e);
+                renderedSlideKey = "";
             }
-
-            const slide = slides[currentSlideIndex];
-
-            // Tek slayt varsa ve değişmediyse sayfayı her turda yeniden yükleme
-            const key = JSON.stringify(slide) + (slide.type === "energy" ? JSON.stringify(appData.energy) : "");
-            if (!(showable <= 1 && key === renderedSlideKey && container.firstChild)) {
-                renderSlide(slide);
-                renderedSlideKey = key;
-            }
-
-            const ms = (parseInt(slide.duration) || 10) * 1000;
-            runProgressBar(bar, ms);
+            slideDeadline = Date.now() + ms;
             slideTimer = setTimeout(nextSlide, ms);
+        }
+
+        // Bekçi: zamanlayıcı beklenenden çok geç kalırsa (tarayıcı takılması, beklenmeyen hata) gösteriyi yeniden başlatır
+        function slideWatchdog() {
+            if (slideDeadline && Array.isArray(appData.slides) && appData.slides.length && Date.now() > slideDeadline + 20000) {
+                console.warn("Slayt zamanlayıcısı gecikti; gösteri yeniden başlatılıyor.");
+                startSlideShow();
+            }
         }
 
         function nextSlide() {
@@ -1382,6 +1816,7 @@
             if (!container) return;
             if (energyObserver) { energyObserver.disconnect(); energyObserver = null; }
             container.innerHTML = "";
+            container.classList.remove("slide-auto-height");
 
             if (slide.type === "energy") {
                 renderEnergySlide(container, slide);
@@ -1392,6 +1827,9 @@
                 const iframe = document.createElement("iframe");
                 iframe.src = normalizeUrl(slide.url);
                 iframe.className = "w-full h-full border-0";
+                // Dış siteler kısıtlanır: panoyu başka sayfaya yönlendiremez (allow-top-navigation yok), kimlik bilgisi sızdırmaz
+                iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
+                iframe.referrerPolicy = "strict-origin-when-cross-origin";
 
                 let transform = "";
                 if (slide.enableZoom) transform += `scale(${(slide.zoomScale || 100) / 100}) `;
@@ -1433,24 +1871,25 @@
                 const data = await res.json();
 
                 if (data && Array.isArray(data.items) && data.items.length > 0) {
-                    trtNews = data.items.slice(0, NEWS_MAX).map((item, idx) => {
-                        const pub = new Date(String(item.pubDate || "").replace(" ", "T"));
-                        return {
-                            id: "trt_" + idx,
-                            title: item.title,
-                            time: isNaN(pub) ? "Bugün" : pub.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
-                            cat: "TRT EĞİTİM",
-                            image: extractNewsImage(item)
-                        };
-                    });
+                    trtNews = data.items.slice(0, NEWS_MAX).map((item, idx) => ({
+                        id: "trt_" + idx,
+                        title: String(item.title || "").trim(),
+                        cat: "TRT EĞİTİM",
+                        image: extractNewsImage(item)
+                    })).filter((n) => n.title);
+                    newsFeedOk = true;
+                } else {
+                    newsFeedOk = false;
                 }
             } catch (e) {
+                newsFeedOk = false;
                 console.warn("TRT canlı akış alınamadı (son başarılı veri kullanılacak):", e);
             } finally {
                 clearTimeout(timeout);
             }
 
             newsLoaded = true;
+            updateNewsBadge();
             renderNewsFeed();
         }
 
@@ -1471,6 +1910,15 @@
 
             const url = candidates.find((u) => typeof u === "string" && /^https?:\/\//i.test(u));
             return url ? url.replace(/^http:\/\//i, "https://") : "";
+        }
+
+        // "CANLI" rozeti yalnızca akış gerçekten alınabiliyorsa yanar
+        function updateNewsBadge() {
+            const b = $("news-live-badge");
+            if (!b) return;
+            const live = newsFeedOk === true;
+            b.className = (live ? "bg-[#E63946]" : "bg-slate-500") + " text-white text-[9px] font-black px-1.5 py-0.5 rounded flex items-center space-x-1";
+            b.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white ${live ? "animate-pulse" : ""}"></span><span>${newsFeedOk === null ? "YÜKLENİYOR" : (live ? "CANLI" : "ÇEVRİMDIŞI")}</span>`;
         }
 
         // Ağ isteği yapmaz: ayar kaydedilince haberler önbellekten yeniden çizilir
@@ -1581,7 +2029,7 @@
                 const w = describeWeather(c.weather_code, c.is_day === 1);
                 setText($("weather-temp"), `${Math.round(c.temperature_2m)}°C`);
                 setText($("weather-desc"), w.desc);
-                $("weather-icon").className = `${w.icon} text-3xl sm:text-4xl`;
+                $("weather-icon").className = `${w.icon} text-2xl 2xl:text-4xl`;
             } catch (e) {
                 console.warn("Hava durumu verisi alınamadı:", e);
                 // Daha önce başarılı veri varsa olduğu gibi kalır; yoksa uydurma değer yerine "veri yok" gösterilir
@@ -1599,7 +2047,9 @@
             $("admin-modal").classList.remove("hidden");
             $("fullscreen-overlay-prompt").classList.add("hidden");   // ayarlar açıkken tam ekran uyarısı gösterilmez
             updateCursorVisibility();                                  // ayarlar açıkken işaretçi görünsün
+            const mb = $("mobile-settings-btn"); if (mb) mb.classList.add("hidden");
             renderSyncTab();
+            renderPinUi();
 
             $("cfg-school-name").value = appData.schoolName || "";
             $("cfg-marquee").value = appData.marqueeText || "";
@@ -1618,13 +2068,31 @@
         function closeAdminModal() {
             $("admin-modal").classList.add("hidden");
             adminSnapshot = null;
+            const mb = $("mobile-settings-btn"); if (mb) mb.classList.remove("hidden");
             checkFullscreenPrompt();       // pencere kapandı: tam ekran değilsek uyarıyı şimdi göster
             updateCursorVisibility();      // pencere kapandı: tam ekrandaysak işaretçi tekrar gizlenir
             if (syncReady()) syncNow();    // ayarlar açıkken bekleyen bulut güncellemesi varsa şimdi uygula
         }
 
-        // "İptal" / X / Esc: panelde yapılan kaydedilmemiş değişiklikleri geri al
-        function cancelAdminModal() {
+        // Panelde kaydedilmemiş değişiklik var mı? (formdaki genel alanlar + bellekteki diğer düzenlemeler)
+        function isAdminDirty() {
+            if (!adminSnapshot) return false;
+            if (JSON.stringify(appData) !== adminSnapshot) return true;
+            const base = JSON.parse(adminSnapshot);
+            const val = (id) => { const e = $(id); return e ? e.value : null; };
+            return val("cfg-school-name") !== (base.schoolName || "")
+                || val("cfg-marquee") !== (base.marqueeText || "")
+                || String(parseInt(val("cfg-marquee-size-num")) || 60) !== String(parseInt(base.marqueeFontSize) || 60)
+                || val("cfg-exam-title") !== (base.examTitle || "")
+                || val("cfg-exam-date") !== (base.examDate || DEFAULT_DATA.examDate);
+        }
+
+        // "İptal" / X / Esc: kaydedilmemiş değişiklikler varsa önce sorar, onaylanırsa geri alır
+        async function cancelAdminModal() {
+            if (isAdminDirty()) {
+                const discard = await uiConfirm("Kaydedilmemiş değişiklikler var. Kapatırsanız bu değişiklikler silinir.\n\nYine de kapatılsın mı?", { okText: "Değişiklikleri sil", cancelText: "Geri dön" });
+                if (!discard) return;
+            }
             if (adminSnapshot) {
                 appData = JSON.parse(adminSnapshot);
                 applyGeneralData();
@@ -1636,14 +2104,15 @@
 
         function switchTab(tabName) {
             document.querySelectorAll(".tab-btn").forEach((btn) => {
-                btn.className = "tab-btn px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2";
+                btn.className = "tab-btn shrink-0 px-3 sm:px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center space-x-2";
             });
             document.querySelectorAll(".tab-content").forEach((c) => c.classList.add("hidden"));
 
             const activeBtn = $(`tab-btn-${tabName}`);
             const activeContent = $(`tab-content-${tabName}`);
-            if (activeBtn) activeBtn.className = "tab-btn px-4 py-3 border-b-2 border-teal-500 text-teal-300 flex items-center space-x-2";
+            if (activeBtn) activeBtn.className = "tab-btn shrink-0 px-3 sm:px-4 py-3 border-b-2 border-teal-500 text-teal-300 flex items-center space-x-2";
             if (activeContent) activeContent.classList.remove("hidden");
+            if (activeBtn && activeBtn.scrollIntoView) activeBtn.scrollIntoView({ block: "nearest", inline: "center" });
         }
 
         /* ---- Slaytlar ---- */
@@ -1698,7 +2167,11 @@
                 <div class="bg-slate-950 border border-slate-800 p-3 rounded-lg space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-teal-400">Slayt #${idx + 1}</span>
-                        <button onclick="removeSlide(${idx})" class="text-xs text-red-400 hover:text-red-300 font-bold"><i class="fa-solid fa-trash mr-1"></i>Sil</button>
+                        <div class="flex items-center gap-3">
+                            <button onclick="moveSlide(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="Yukarı taşı" class="w-6 h-6 inline-flex items-center justify-center text-slate-300 hover:text-white disabled:opacity-30 disabled:hover:text-slate-300"><i class="fa-solid fa-arrow-up"></i></button>
+                            <button onclick="moveSlide(${idx}, 1)" ${idx === appData.slides.length - 1 ? "disabled" : ""} title="Aşağı taşı" class="w-6 h-6 inline-flex items-center justify-center text-slate-300 hover:text-white disabled:opacity-30 disabled:hover:text-slate-300"><i class="fa-solid fa-arrow-down"></i></button>
+                            <button onclick="removeSlide(${idx})" class="text-xs text-red-400 hover:text-red-300 font-bold"><i class="fa-solid fa-trash mr-1"></i>Sil</button>
+                        </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
                         <input type="text" value="${escapeHtml(slide.title)}" onchange="updateSlideField(${idx}, 'title', this.value)" placeholder="Slayt Başlığı" class="bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-white">
@@ -1737,8 +2210,18 @@
             renderAdminSlideList();
         }
 
-        function removeSlide(idx) {
+        async function removeSlide(idx) {
+            const sl = appData.slides[idx];
+            if (!sl || !(await uiConfirm(`"${sl.title || "Slayt #" + (idx + 1)}" slaytı silinsin mi?`, { okText: "Sil" }))) return;
             appData.slides.splice(idx, 1);
+            renderAdminSlideList();
+        }
+
+        // Slaytı bir yukarı (-1) ya da aşağı (+1) taşır; gösterim sırası listedeki sıradır
+        function moveSlide(idx, dir) {
+            const to = idx + dir;
+            if (to < 0 || to >= appData.slides.length) return;
+            [appData.slides[idx], appData.slides[to]] = [appData.slides[to], appData.slides[idx]];
             renderAdminSlideList();
         }
 
@@ -1764,6 +2247,7 @@
         }
 
         // Yüklenen slayt görseli en fazla 1920 px'e küçültülüp JPEG olarak saklanır (depolama sınırı için)
+        // Slayt görseli yüklenirken: hareketli GIF olduğu gibi saklanır, saydam PNG/WebP saydamlığını korur, diğerleri JPEG'e küçültülür
         function handleSlideImageUpload(event, idx) {
             const input = event.target;
             const file = input.files && input.files[0];
@@ -1771,31 +2255,51 @@
             if (!file) return;
 
             const reader = new FileReader();
-            reader.onerror = () => alert("Dosya okunamadı.");
+            reader.onerror = () => uiAlert("Dosya okunamadı.");
             reader.onload = (e) => {
+                const original = e.target.result;
+
+                if (file.type === "image/gif") {
+                    if (file.size <= 2 * 1024 * 1024) {            // canvas animasyonu yok ederdi; makul boyuttaki GIF değiştirilmeden saklanır
+                        appData.slides[idx].imageData = original;
+                        renderAdminSlideList();
+                        return;
+                    }
+                    uiAlert("GIF dosyası 2 MB'tan büyük: hareketsiz (ilk kare) görüntü olarak eklenecek. Hareketli kalması için daha küçük bir GIF seçin.");
+                }
+
                 const img = new Image();
                 img.onload = () => {
-                    let result = e.target.result;
+                    let result = original;
                     try {
-                        const MAX = 1920;
-                        const nw = img.naturalWidth || MAX;
-                        const nh = img.naturalHeight || MAX;
+                        const nw = img.naturalWidth || 1920;
+                        const nh = img.naturalHeight || 1080;
+
+                        // Görselde saydam piksel var mı? (küçük bir kopya üzerinden kontrol edilir)
+                        const probe = document.createElement("canvas");
+                        probe.width = probe.height = 64;
+                        const pctx = probe.getContext("2d");
+                        pctx.drawImage(img, 0, 0, 64, 64);
+                        const px = pctx.getImageData(0, 0, 64, 64).data;
+                        let hasAlpha = false;
+                        for (let i = 3; i < px.length; i += 4) { if (px[i] < 250) { hasAlpha = true; break; } }
+
+                        const MAX = hasAlpha ? 1280 : 1920;           // PNG büyük olduğundan saydam görseller daha küçük tutulur
                         const scale = Math.min(1, MAX / Math.max(nw, nh));
                         const canvas = document.createElement("canvas");
                         canvas.width = Math.max(1, Math.round(nw * scale));
                         canvas.height = Math.max(1, Math.round(nh * scale));
                         const ctx = canvas.getContext("2d");
-                        ctx.fillStyle = "#ffffff";                       // saydam PNG'ler beyaz zemine oturur
-                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        if (!hasAlpha) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        result = canvas.toDataURL("image/jpeg", 0.85);
+                        result = hasAlpha ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.85);
                     } catch (err) { /* küçültme başarısızsa orijinal kullanılır */ }
 
                     appData.slides[idx].imageData = result;
                     renderAdminSlideList();
                 };
-                img.onerror = () => alert("Seçilen dosya görsel olarak okunamadı.");
-                img.src = e.target.result;
+                img.onerror = () => uiAlert("Seçilen dosya görsel olarak okunamadı.");
+                img.src = original;
             };
             reader.readAsDataURL(file);
         }
@@ -1840,8 +2344,8 @@
             appData.dutySchedule[day][locIdx] = val;
         }
 
-        function addNewDutyLocation() {
-            const locName = prompt("Yeni Nöbet Yeri Adını Giriniz:", "KORİDOR");
+        async function addNewDutyLocation() {
+            const locName = await uiPrompt("Yeni Nöbet Yeri Adını Giriniz:", "KORİDOR", { maxLength: 60 });
             if (locName && locName.trim()) {
                 if (!appData.dutyLocations) appData.dutyLocations = [];
                 appData.dutyLocations.push(locName.trim().toLocaleUpperCase("tr-TR"));
@@ -1849,9 +2353,9 @@
             }
         }
 
-        function removeDutyLocation(idx) {
+        async function removeDutyLocation(idx) {
             const name = appData.dutyLocations[idx];
-            if (!confirm(`"${name}" nöbet yeri tüm günlerden silinsin mi?`)) return;
+            if (!(await uiConfirm(`"${name}" nöbet yeri tüm günlerden silinsin mi?`, { okText: "Sil" }))) return;
             appData.dutyLocations.splice(idx, 1);
             Object.values(appData.dutySchedule || {}).forEach((arr) => { if (Array.isArray(arr)) arr.splice(idx, 1); });
             renderAdminDutyMatrix();
@@ -1926,7 +2430,8 @@
             }
 
             renderAdminDutyMatrix();
-            saveData();
+            persistPartial(["dutySchedule"]);       // yalnızca nöbet çizelgesi kalıcı olur
+            renderDutySchedule();
 
             $("excel-paste-input").value = "";
             toggleExcelPasteArea();
@@ -1957,7 +2462,9 @@
             renderAdminNewsList();
         }
 
-        function removeAdminNewsItem(idx) {
+        async function removeAdminNewsItem(idx) {
+            const it = appData.newsItems[idx];
+            if (!it || !(await uiConfirm(`"${String(it.title || "Duyuru").slice(0, 80)}" duyurusu silinsin mi?`, { okText: "Sil" }))) return;
             appData.newsItems.splice(idx, 1);
             renderAdminNewsList();
         }
@@ -1983,11 +2490,11 @@
             closeAdminModal();
         }
 
-        function exportData() {
+        async function exportData() {
             // Yedek, panelde KAYDEDİLMİŞ durumu içerir (panel açılırken alınan görüntü, kayıtlarla güncel tutulur)
             const saved = adminSnapshot ? JSON.parse(adminSnapshot) : appData;
-            if (adminSnapshot && JSON.stringify(appData) !== adminSnapshot &&
-                !confirm("Panelde henüz kaydedilmemiş değişiklikler var. Bunlar yedeğe DAHİL EDİLMEYECEK. Yine de yedek indirilsin mi?")) return;
+            if (isAdminDirty() &&
+                !(await uiConfirm("Panelde henüz kaydedilmemiş değişiklikler var. Bunlar yedeğe DAHİL EDİLMEYECEK. Yine de yedek indirilsin mi?", { okText: "Yine de indir" }))) return;
 
             const header = { _meta: { app: BACKUP_APP_ID, version: 2, exportedAt: new Date().toISOString() } };
             // Bulut eşitleme bağlantısı (veritabanı adresi + gizli anahtar) varsa yedeğe eklenir
@@ -2018,22 +2525,22 @@
             if (!file) return;
 
             const reader = new FileReader();
-            reader.onerror = () => alert("Dosya okunamadı.");
-            reader.onload = (e) => {
+            reader.onerror = () => uiAlert("Dosya okunamadı.");
+            reader.onload = async (e) => {
                 let parsed;
                 try { parsed = JSON.parse(String(e.target.result).replace(/^\uFEFF/, "")); }   // Windows'un eklediği BOM karakteri temizlenir
-                catch (err) { alert("Seçilen dosya geçerli bir JSON yedeği değil."); return; }
+                catch (err) { await uiAlert("Seçilen dosya geçerli bir JSON yedeği değil."); return; }
 
                 // Pano yedeği mi? (en az bir tanıdık alan olmalı)
                 const knownKeys = ["schoolName", "marqueeText", "slides", "dutyLocations", "dutySchedule", "newsItems", "examDate", "energy"];
                 if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !knownKeys.some((k) => k in parsed)) {
-                    alert("Bu dosya bir Bafra Fen Lisesi pano yedeği gibi görünmüyor.");
+                    await uiAlert("Bu dosya bir Bafra Fen Lisesi pano yedeği gibi görünmüyor.");
                     return;
                 }
 
                 // Başka bir uygulamaya ait yedek reddedilir; üst bilgi (_meta) kaydedilmeden önce çıkarılır
                 if (parsed._meta && parsed._meta.app && parsed._meta.app !== BACKUP_APP_ID) {
-                    alert("Bu yedek dosyası bu panoya ait değil.");
+                    await uiAlert("Bu yedek dosyası bu panoya ait değil.");
                     return;
                 }
                 delete parsed._meta;
@@ -2046,12 +2553,12 @@
                 const syncNote = syncValid
                     ? "\n\nYedekte bulut eşitleme bilgileri de var: bu bilgisayar o veritabanına bağlanacak ve yedekteki veriler buluta da gönderilecek."
                     : "";
-                if (!confirm("Mevcut tüm pano ayarları, nöbet çizelgesi, slaytlar, enerji faturaları ve logolar yedekteki verilerle DEĞİŞTİRİLECEK. Devam edilsin mi?" + syncNote)) return;
+                if (!(await uiConfirm("Mevcut tüm pano ayarları, nöbet çizelgesi, slaytlar, enerji faturaları ve logolar yedekteki verilerle DEĞİŞTİRİLECEK. Devam edilsin mi?" + syncNote, { okText: "Yedeği yükle" }))) return;
 
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
                 } catch (err) {
-                    alert("Yedek tarayıcı belleğine yazılamadı (dosya çok büyük olabilir).");
+                    await uiAlert("Yedek tarayıcı belleğine yazılamadı (dosya çok büyük olabilir).");
                     return;
                 }
 
@@ -2065,7 +2572,7 @@
 
                 loadData();
                 persist(false);
-                bumpLocalRev();               // yedekten gelen veri her zaman "en yeni" sayılır ve buluta da gönderilir
+                markDirty(true);              // yedekten gelen veri geçerli sayılır ve (çakışma sorulmadan) buluta da gönderilir
                 scheduleCloudPush();
                 renderDutySchedule();
                 renderNewsFeed();
@@ -2073,7 +2580,7 @@
                 currentSlideIndex = 0;
                 startSlideShow();
                 closeAdminModal();
-                alert("Yedek başarıyla yüklendi.");
+                uiAlert("Yedek başarıyla yüklendi.");
             };
             reader.readAsText(file);
         }
@@ -2084,7 +2591,9 @@
            Çakışmada en son kaydeden kazanır ("sürüm" = kaydetme zamanı).
            ============================================================ */
         const SYNC_CONFIG_KEY = "bfl_lcd_sync_config";   // bu bilgisayara özel (yedeğe ve buluta girmez)
-        const SYNC_REV_KEY = "bfl_lcd_sync_rev";         // bu bilgisayardaki verinin son kaydedilme zamanı
+        const SYNC_REV_KEY = "bfl_lcd_sync_rev";         // en son eşitlendiği bulut sürümü (SUNUCU zaman damgası: bilgisayar saatinden bağımsız)
+        const SYNC_DIRTY_KEY = "bfl_lcd_sync_dirty";     // "1": bu bilgisayarda buluta gönderilmemiş kayıtlı değişiklik var
+        const SYNC_FORCE_KEY = "bfl_lcd_sync_force";     // "1": gönderim çakışma sorulmadan bu bilgisayarın verisini geçerli kılar (yedek yükleme, ilk bağlantı)
         const SYNC_POLL_MS = 30 * 1000;
         let syncConfig = { enabled: false, url: "", key: "" };
         let syncBusy = false;
@@ -2107,12 +2616,19 @@
         const isValidSyncKey = (k) => /^[A-Za-z0-9_-]{8,64}$/.test(String(k || ""));
         const syncReady = () => !!(syncConfig.enabled && syncConfig.url && syncConfig.key);
         const syncUrl = (path = "") => `${syncConfig.url.replace(/\/+$/, "")}/pano/${encodeURIComponent(syncConfig.key)}${path}.json`;
-        const getLocalRev = () => Number(localStorage.getItem(SYNC_REV_KEY)) || 0;
+        const getBaseRev = () => Number(localStorage.getItem(SYNC_REV_KEY)) || 0;
+        const setBaseRev = (r) => { try { localStorage.setItem(SYNC_REV_KEY, String(r)); } catch (e) { /* yoksay */ } };
+        const isSyncDirty = () => localStorage.getItem(SYNC_DIRTY_KEY) === "1";
 
-        function bumpLocalRev() {
-            const rev = Math.max(Date.now(), getLocalRev() + 1);
-            try { localStorage.setItem(SYNC_REV_KEY, String(rev)); } catch (e) { /* yoksay */ }
-            return rev;
+        // Bu bilgisayarda buluta gönderilmemiş kayıtlı değişiklik var (force: çakışma sorulmadan bu veri geçerli olsun)
+        function markDirty(force = false) {
+            try {
+                localStorage.setItem(SYNC_DIRTY_KEY, "1");
+                if (force) localStorage.setItem(SYNC_FORCE_KEY, "1");
+            } catch (e) { /* yoksay */ }
+        }
+        function clearDirty() {
+            try { localStorage.removeItem(SYNC_DIRTY_KEY); localStorage.removeItem(SYNC_FORCE_KEY); } catch (e) { /* yoksay */ }
         }
 
         async function syncFetch(url, opts = {}) {
@@ -2145,13 +2661,14 @@
 
         const timeNow = () => { const t = new Date(); return `${pad2(t.getHours())}:${pad2(t.getMinutes())}:${pad2(t.getSeconds())}`; };
 
-        // Bu bilgisayardaki KAYDEDİLMİŞ veriyi buluta yazar
+        // Bu bilgisayardaki KAYDEDİLMİŞ veriyi buluta yazar. Sürüm numarasını bilgisayar saati değil Firebase SUNUCUSU verir.
         async function pushToCloud() {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return;
-            const rev = getLocalRev();
-            if (!rev) return;
-            await syncFetch(syncUrl(""), { method: "PUT", body: `{"rev":${rev},"data":${raw}}` });
+            if (!raw) { clearDirty(); return; }
+            await syncFetch(syncUrl(""), { method: "PUT", body: `{"rev":{".sv":"timestamp"},"data":${raw}}` });
+            const rev = Number(await syncFetch(syncUrl("/rev"))) || 0;       // sunucunun yazdığı sürüm
+            setBaseRev(rev);
+            clearDirty();
             setSyncStatus(`✓ Buluta gönderildi (${timeNow()})`, "ok");
         }
 
@@ -2163,9 +2680,10 @@
             }
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doc.data)); }
             catch (e) { throw new Error("Veriler bu bilgisayarın belleğine sığmadı."); }
-            try { localStorage.setItem(SYNC_REV_KEY, String(Number(doc.rev) || Date.now())); } catch (e) { /* yoksay */ }
+            setBaseRev(Number(doc.rev) || 0);
+            clearDirty();
 
-            loadData();          // eksik/boş alanları varsayılanla tamamlar (bulut boş dizileri saklamaz)
+            loadData();          // veriyi doğrular/ayıklar (sanitizeData) ve eksik alanları tamamlar
             renderDutySchedule();
             renderNewsFeed();
             if (JSON.stringify(appData.slides) !== activeSlidesJson) {
@@ -2178,24 +2696,41 @@
             setSyncStatus(`✓ Buluttaki güncel veriler alındı (${timeNow()})`, "ok");
         }
 
-        // Sürümleri karşılaştırır: bulut yeniyse alır, bu bilgisayar yeniyse gönderir
+        // Karşılaştırma bilgisayar saatine DEĞİL, bulutun sunucu sürümüne dayanır:
+        //  - bu bilgisayarda gönderilmemiş değişiklik yoksa ve bulut yeniyse: buluttan al
+        //  - gönderilmemiş değişiklik varsa ve bulut değişmemişse: gönder
+        //  - ikisi birden değiştiyse (çakışma): sessizce ezmek yerine kullanıcıya sorulur
         async function syncNow(opts = {}) {
             if (!syncReady()) return;
             if (syncBusy) { syncPending = true; return; }
             syncBusy = true;
             try {
                 const remoteRev = Number(await syncFetch(syncUrl("/rev"))) || 0;
-                const localRev = getLocalRev();
+                const base = getBaseRev();
+                const hasLocal = !!localStorage.getItem(STORAGE_KEY);
+                // Bulut sıfırlanmışsa ya da bu bilgisayar ilerideyse (base > remote) buradaki veri gönderilir
+                const dirty = isSyncDirty() || (hasLocal && base > remoteRev);
+                const force = localStorage.getItem(SYNC_FORCE_KEY) === "1";
 
-                if (remoteRev > localRev) {
+                if (dirty) {
+                    if (remoteRev > base && !force) {
+                        if (isAdminOpen() && !opts.allowWhileOpen) {
+                            setSyncStatus("Çakışma var: ayarlar penceresi kapanınca hangisinin geçerli olacağı sorulacak.", "info");
+                        } else {
+                            const keepLocal = await uiConfirm("Çakışma: bu bilgisayarda buluta gönderilmemiş değişiklikler var, ancak buluttaki veri de başka bir bilgisayarda değiştirilmiş.\n\nHangisi geçerli olsun?", { okText: "Bu bilgisayardakini koru (bulutu ez)", cancelText: "Buluttakini al (buradakiler silinir)" });
+                            if (keepLocal) await pushToCloud();
+                            else { await pullFromCloud(); if (opts.allowWhileOpen && isAdminOpen()) closeAdminModal(); }
+                        }
+                    } else {
+                        await pushToCloud();
+                    }
+                } else if (remoteRev > base) {
                     if (isAdminOpen() && !opts.allowWhileOpen) {
                         setSyncStatus("Bulutta yeni veri var; ayarlar penceresi kapanınca alınacak.", "info");
                     } else {
                         await pullFromCloud();
                         if (opts.allowWhileOpen && isAdminOpen()) closeAdminModal();
                     }
-                } else if (localRev > remoteRev) {
-                    await pushToCloud();
                 } else {
                     setSyncStatus(`✓ Güncel (${timeNow()})`, "ok");
                 }
@@ -2232,7 +2767,16 @@
                 rules: {
                     ".read": false,
                     ".write": false,
-                    pano: { "$key": { ".read": `$key === '${k}'`, ".write": `$key === '${k}'` } }
+                    pano: {
+                        "$key": {
+                            ".read": `$key === '${k}'`,
+                            ".write": `$key === '${k}'`,
+                            ".validate": "newData.hasChildren(['rev', 'data'])",
+                            "rev": { ".validate": "newData.isNumber()" },
+                            "data": { ".validate": "newData.hasChildren()" },
+                            "$other": { ".validate": false }
+                        }
+                    }
                 }
             }, null, 2);
         }
@@ -2253,8 +2797,8 @@
         }
 
         // Kayıtlı bağlantıyı kaldırır ve kurulum alanlarını açar. Hiçbir veri (bilgisayardaki ya da buluttaki) silinmez.
-        function disconnectSync() {
-            if (!confirm("Veritabanı bağlantısı koparılsın mı?\n\nBu bilgisayardaki ve buluttaki veriler silinmez. Ardından yeni adres ve anahtarı girip yeniden bağlanabilirsiniz.")) return;
+        async function disconnectSync() {
+            if (!(await uiConfirm("Veritabanı bağlantısı koparılsın mı?\n\nBu bilgisayardaki ve buluttaki veriler silinmez. Ardından yeni adres ve anahtarı girip yeniden bağlanabilirsiniz.", { okText: "Bağlantıyı kopar" }))) return;
             clearTimeout(syncPushTimer);
             syncConfig = { enabled: false, url: "", key: "" };
             try { localStorage.removeItem(SYNC_CONFIG_KEY); } catch (e) { /* yoksay */ }
@@ -2290,15 +2834,18 @@
             saveSyncConfig();
             renderSyncTab();          // alanları temizler, "Bağlan" yerine bağlı görünümünü gösterir
 
-            // Eşitlemeden önce kaydedilmiş eski veri varsa ilk bağlantıda hangisinin geçerli olacağı belirlenir
+            // İlk bağlantıda hangisinin geçerli olacağı belirlenir
             const hasLocalData = !!localStorage.getItem(STORAGE_KEY);
-            if (hasLocalData && getLocalRev() === 0) {
-                if (remoteRev > 0) {
-                    const takeCloud = confirm("Bulutta kayıtlı veri var ve bu bilgisayarda da veri var.\n\nTamam: Buluttaki veriler bu bilgisayara alınsın (buradaki veriler silinir)\nİptal: Bu bilgisayardaki veriler buluta gönderilsin (buluttaki veriler silinir)");
-                    if (!takeCloud) bumpLocalRev();
-                } else {
-                    bumpLocalRev();     // bulut boş: bu bilgisayardaki veri ilk kez gönderilecek
-                }
+            if (remoteRev === 0) {
+                if (hasLocalData) markDirty(true);                        // bulut boş: bu bilgisayardaki veri ilk kez gönderilecek
+            } else if (getBaseRev() === remoteRev && !isSyncDirty()) {
+                /* zaten eşit */
+            } else if (hasLocalData) {
+                const takeCloud = await uiConfirm("Bulutta kayıtlı veri var ve bu bilgisayarda da veri var.\n\nHangisi geçerli olsun?", { okText: "Buluttakini al (buradakiler silinir)", cancelText: "Bunu buluta gönder (buluttakiler silinir)" });
+                if (takeCloud) { setBaseRev(0); clearDirty(); }           // buluttaki alınacak
+                else markDirty(true);                                       // bu bilgisayardaki gönderilecek
+            } else {
+                setBaseRev(0); clearDirty();                                // verisi olmayan bilgisayar: bulut alınır
             }
             updateSyncBadge();
             await syncNow({ allowWhileOpen: true });
@@ -2328,6 +2875,12 @@
 
             const btn = $("pwa-install-btn");
 
+            // iPhone/iPad Safari "yükle" olayını desteklemez: yönerge gösteren düğme çıkar
+            if (isIOSDevice() && !isRunningAsApp() && btn) {
+                $("pwa-install-text").textContent = "Ana Ekrana Ekle";
+                btn.classList.remove("hidden");
+            }
+
             // Tarayıcı "yüklenebilir" dediğinde buton gösterilir (uygulama olarak zaten açıksa gösterilmez)
             window.addEventListener("beforeinstallprompt", (e) => {
                 e.preventDefault();
@@ -2341,8 +2894,13 @@
             });
         }
 
+        const isIOSDevice = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
         async function installApp() {
-            if (!deferredInstallPrompt) return;
+            if (!deferredInstallPrompt) {
+                if (isIOSDevice()) uiAlert("iPhone/iPad'e eklemek için:\n\n1) Safari'de alttaki Paylaş düğmesine (kare ve yukarı ok) dokunun.\n2) \"Ana Ekrana Ekle\"yi seçin.\n3) \"Ekle\"ye dokunun.");
+                return;
+            }
             const promptEvent = deferredInstallPrompt;
             deferredInstallPrompt = null;               // tarayıcı bu olayı yalnızca bir kez kullandırır
             $("pwa-install-btn").classList.add("hidden");
@@ -2442,7 +3000,14 @@
                         <i class="fa-solid fa-right-long" style="color:#94a3b8"></i>
                         <div><p class="en-mini-label">${escapeHtml(cur.name)}</p><p class="en-mini-value">${fmtTL(curTotal)}</p></div>
                     </div>`;
-                statusHTML = diff >= 0 ? `
+                statusHTML = Math.abs(diff) < 0.005 ? `
+                    <div class="en-status neutral">
+                        <i class="fa-solid fa-equals en-status-icon"></i>
+                        <div>
+                            <span class="en-status-title">Değişim Yok</span>
+                            <span class="en-status-desc">Önceki dönemle aynı tutar harcandı.</span>
+                        </div>
+                    </div>` : diff > 0 ? `
                     <div class="en-status good">
                         <i class="fa-solid fa-leaf en-status-icon"></i>
                         <div>
@@ -2501,10 +3066,17 @@
             root.innerHTML = buildEnergyHTML(getEnergyView(slide));
             container.appendChild(root);
 
+            // Dar ekranda (telefon) dikey düzen: yükseklik içeriğe göre, yazı boyutu yalnızca genişliğe göre
+            const narrow = container.clientWidth < 640;
+            root.classList.toggle("en-narrow", narrow);
+            container.classList.toggle("slide-auto-height", narrow);
+
             // Slayt, bulunduğu kutuya sığacak şekilde tüm yazı/öğe boyutlarını birlikte ölçekler
             const fit = () => {
                 const w = container.clientWidth, h = container.clientHeight;
-                if (!w || !h) return;
+                if (!w) return;
+                if (narrow) { root.style.fontSize = (16 * Math.max(0.7, Math.min(1.35, w / 420))) + "px"; return; }
+                if (!h) return;
                 root.style.fontSize = (16 * Math.max(0.5, Math.min(w / ENERGY_REF_W, h / ENERGY_REF_H))) + "px";
             };
             fit();
@@ -2568,12 +3140,12 @@
         function addEnergyPeriod() {
             const m = parseInt($("energy-new-month").value);
             const y = parseInt($("energy-new-year").value);
-            if (!m || !y || y < 2000 || y > 2100) { alert("Lütfen geçerli bir ay ve yıl seçin."); return; }
+            if (!m || !y || y < 2000 || y > 2100) { uiAlert("Lütfen geçerli bir ay ve yıl seçin."); return; }
 
             const id = `${y}-${pad2(m)}`;
             const periods = appData.energy.periods;
             if (periods.some((p) => p.id === id)) {
-                alert(`${MONTHS[m - 1]} ${y} dönemi zaten mevcut; mevcut dönem seçildi.`);
+                uiAlert(`${MONTHS[m - 1]} ${y} dönemi zaten mevcut; mevcut dönem seçildi.`);
             } else {
                 const empty = () => ({ elektrik: null, su: null, gaz: null });
                 periods.push({ id, name: `${MONTHS[m - 1]} ${y}`, okul: empty(), pansiyon: empty() });
@@ -2584,9 +3156,9 @@
             renderEnergyAdmin();
         }
 
-        function removeEnergyPeriodAt(idx) {
+        async function removeEnergyPeriodAt(idx) {
             const p = appData.energy.periods[idx];
-            if (!p || !confirm(`"${p.name}" dönemine ait fatura verileri silinsin mi?`)) return;
+            if (!p || !(await uiConfirm(`"${p.name}" dönemine ait fatura verileri silinsin mi?`, { okText: "Sil" }))) return;
             appData.energy.periods.splice(idx, 1);
             if (energySelectedId === p.id) energySelectedId = null;
             markEnergyDirty();
@@ -2686,32 +3258,8 @@
 
         // Sadece enerji verisini kalıcı hale getirir; panelde henüz kaydedilmemiş diğer ayarlara (okul adı, slaytlar vb.) dokunmaz
         function saveEnergyData() {
-            let stored = null;
-            try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { stored = null; }
-            if (!stored || typeof stored !== "object" || Array.isArray(stored)) stored = {};
-            const energyUnchanged = JSON.stringify(stored.energy) === JSON.stringify(appData.energy);
-            stored.energy = clone(appData.energy);
-
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
-            } catch (e) {
-                alert("Enerji verileri kaydedilemedi (tarayıcı depolaması dolu olabilir).");
-                return;
-            }
-
-            if (!energyUnchanged) {        // değişmediyse buluta yeniden gönderilmez
-                bumpLocalRev();
-                scheduleCloudPush();
-            }
-
-            // "İptal" artık enerji verisini geri almasın, diğer değişiklikleri almaya devam etsin
-            if (adminSnapshot) {
-                const snap = JSON.parse(adminSnapshot);
-                snap.energy = clone(appData.energy);
-                adminSnapshot = JSON.stringify(snap);
-            }
-
-            refreshCurrentSlide();       // ekranda enerji slaytı varsa hemen güncellensin
+            if (!persistPartial(["energy"])) return;     // yalnızca enerji verisi kalıcı olur; panelde kaydedilmemiş diğer değişikliklere dokunulmaz
+            refreshCurrentSlide();                        // ekranda enerji slaytı varsa hemen güncellensin
             energyDirty = false;
             const t = new Date();
             setEnergyStatus(`✓ Kaydedildi (${pad2(t.getHours())}:${pad2(t.getMinutes())}:${pad2(t.getSeconds())})`, "green");
