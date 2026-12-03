@@ -633,6 +633,11 @@
                     <div class="flex items-center gap-2">
                         <button id="energy-view-entry" onclick="setEnergyView('entry')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-pen-to-square mr-1.5"></i>Fatura Girişi</button>
                         <button id="energy-view-archive" onclick="setEnergyView('archive')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-box-archive mr-1.5"></i>Arşiv <span id="energy-archive-count"></span></button>
+                        <div class="ml-auto flex items-center gap-2">
+                            <button onclick="importEnergyFromExcel()" title="Excel dosyasından fatura dönemlerini al" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-800 text-slate-300 hover:bg-slate-700"><i class="fa-solid fa-download mr-1.5"></i>Excel'den Al</button>
+                            <button onclick="exportEnergyToExcel()" title="Fatura dönemlerini Excel dosyası olarak indir" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-700 text-white hover:bg-emerald-600"><i class="fa-solid fa-file-excel mr-1.5"></i>Excel'e Aktar</button>
+                            <input type="file" id="energy-excel-input" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden" onchange="handleEnergyExcelFile(event)">
+                        </div>
                     </div>
 
                     <!-- FATURA GİRİŞİ -->
@@ -2519,8 +2524,10 @@
             // Ayarlar şifresi (PIN): düz metin değil, tuzlu SHA-256 özeti olarak yedeğe eklenir
             const pinCfg = getPinConfig();
             if (pinCfg) header._pin = { salt: pinCfg.salt, hash: pinCfg.hash };
-            // Offline yedek TAM yedektir: logolar, slayt görselleri, nöbet, duyuru, enerji, PIN ve bulut bağlantısı dahil
+            // Offline (JSON) yedek: logolar, slayt görselleri, nöbet, duyuru, ayarlar, PIN ve bulut bağlantısı dahil her şeyi içerir;
+            // YALNIZCA enerji takip verileri hariç tutulur (enerji verileri bulut eşitlemede yedeklenmeye devam eder)
             const payload = Object.assign(header, saved);
+            delete payload.energy;
 
             // Blob kullanılır: logolar büyük olduğunda data: bağlantısı tarayıcıda sorun çıkarabilir
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -2564,6 +2571,9 @@
                 }
                 delete parsed._meta;
 
+                // Yeni yedeklerde enerji takip verisi bulunmaz; böyle bir yedek yüklenince mevcut enerji verileri korunur
+                const backupHasEnergy = !!(parsed.energy && Array.isArray(parsed.energy.periods));
+
                 // Yedekte bulut eşitleme bilgileri varsa ayrılır (veri alanlarına karışmasın)
                 const backupSync = parsed._sync;
                 delete parsed._sync;
@@ -2578,7 +2588,16 @@
                 const syncNote = (syncValid
                     ? "\n\nYedekte bulut eşitleme bilgileri de var: bu bilgisayar o veritabanına bağlanacak ve yedekteki veriler buluta da gönderilecek (logolar buluta gönderilmez, yalnızca bu bilgisayarda tutulur)."
                     : "") + (pinValid ? "\n\nYedekte ayarlar şifresi (PIN) de var: bu bilgisayarın PIN'i yedekteki PIN ile değişecek." : "");
-                if (!(await uiConfirm("Mevcut tüm pano ayarları, nöbet çizelgesi, slaytlar, enerji faturaları ve logolar yedekteki verilerle DEĞİŞTİRİLECEK. Devam edilsin mi?" + syncNote, { okText: "Yedeği yükle" }))) return;
+                const replaceNote = backupHasEnergy
+                    ? "Mevcut tüm pano ayarları, nöbet çizelgesi, slaytlar, enerji faturaları ve logolar yedekteki verilerle DEĞİŞTİRİLECEK."
+                    : "Mevcut tüm pano ayarları, nöbet çizelgesi, slaytlar ve logolar yedekteki verilerle DEĞİŞTİRİLECEK. Enerji takip verileri bu yedekte bulunmadığından mevcut enerji verileriniz KORUNACAK.";
+                if (!(await uiConfirm(replaceNote + " Devam edilsin mi?" + syncNote, { okText: "Yedeği yükle" }))) return;
+
+                if (!backupHasEnergy) {
+                    let cur = null;
+                    try { cur = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (err) { /* yoksay */ }
+                    parsed.energy = (cur && cur.energy && Array.isArray(cur.energy.periods)) ? cur.energy : clone(appData.energy);
+                }
 
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
@@ -3340,6 +3359,296 @@
             energyDirty = false;
             const t = new Date();
             setEnergyStatus(`✓ Kaydedildi (${pad2(t.getHours())}:${pad2(t.getMinutes())}:${pad2(t.getSeconds())})`, "green");
+        }
+
+        /* ---- Excel (.xlsx) içe / dışa aktarma (harici kütüphane gerektirmez) ---- */
+        const EN_XLSX_HEADERS = ["Dönem", "Okul Elektrik (TL)", "Okul Su (TL)", "Okul Doğalgaz (TL)", "Pansiyon Elektrik (TL)", "Pansiyon Su (TL)", "Pansiyon Doğalgaz (TL)", "Toplam (TL)"];
+
+        const enCrcTable = (() => {
+            const t = new Uint32Array(256);
+            for (let n = 0; n < 256; n++) {
+                let c = n;
+                for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                t[n] = c >>> 0;
+            }
+            return t;
+        })();
+
+        function enCrc32(bytes) {
+            let c = 0xFFFFFFFF;
+            for (let i = 0; i < bytes.length; i++) c = enCrcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+            return (c ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        // Sıkıştırmasız (stored) ZIP üretir; xlsx için yeterlidir
+        function enBuildZip(files) {
+            const enc = new TextEncoder();
+            const chunks = [], central = [];
+            let offset = 0;
+            const t = new Date();
+            const dosTime = (t.getHours() << 11) | (t.getMinutes() << 5) | (t.getSeconds() >> 1);
+            const dosDate = ((t.getFullYear() - 1980) << 9) | ((t.getMonth() + 1) << 5) | t.getDate();
+
+            files.forEach((f) => {
+                const name = enc.encode(f.name), data = enc.encode(f.content), crc = enCrc32(data);
+                const lh = new DataView(new ArrayBuffer(30));
+                lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+                lh.setUint16(8, 0, true); lh.setUint16(10, dosTime, true); lh.setUint16(12, dosDate, true);
+                lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+                lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+                chunks.push(new Uint8Array(lh.buffer), name, data);
+
+                const ch = new DataView(new ArrayBuffer(46));
+                ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+                ch.setUint16(10, 0, true); ch.setUint16(12, dosTime, true); ch.setUint16(14, dosDate, true);
+                ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+                ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
+                central.push(new Uint8Array(ch.buffer), name);
+                offset += 30 + name.length + data.length;
+            });
+
+            const cdSize = central.reduce((a, c) => a + c.length, 0);
+            const end = new DataView(new ArrayBuffer(22));
+            end.setUint32(0, 0x06054b50, true);
+            end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+            end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+            return new Blob([...chunks, ...central, new Uint8Array(end.buffer)],
+                { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        }
+
+        const enXml = (v) => String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const enColName = (i) => String.fromCharCode(65 + i);
+
+        function exportEnergyToExcel() {
+            const periods = (appData.energy && appData.energy.periods) || [];
+            if (!periods.length) { uiAlert("Excel'e aktarılacak fatura dönemi yok."); return; }
+
+            const strCell = (ref, text, style) => `<c r="${ref}" t="inlineStr"${style ? ` s="${style}"` : ""}><is><t>${enXml(text)}</t></is></c>`;
+            let rows = `<row r="1">${EN_XLSX_HEADERS.map((h, i) => strCell(enColName(i) + "1", h, 1)).join("")}</row>`;
+            periods.forEach((p, idx) => {
+                const r = idx + 2;
+                let cells = strCell("A" + r, p.name);
+                let ci = 1;
+                ENERGY_GROUPS.forEach((g) => ENERGY_KEYS.forEach((k) => {
+                    const v = p[g][k];
+                    if (Number.isFinite(v)) cells += `<c r="${enColName(ci)}${r}" s="2"><v>${v}</v></c>`;
+                    ci++;
+                }));
+                if (isPeriodComplete(p)) cells += `<c r="H${r}" s="2"><v>${sumEnergy(p.okul) + sumEnergy(p.pansiyon)}</v></c>`;
+                rows += `<row r="${r}">${cells}</row>`;
+            });
+
+            const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="18" customWidth="1"/><col min="2" max="8" width="24" customWidth="1"/></cols><sheetData>${rows}</sheetData></worksheet>`;
+
+            const files = [
+                { name: "[Content_Types].xml", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+                { name: "_rels/.rels", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+                { name: "xl/workbook.xml", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Enerji Takip" sheetId="1" r:id="rId1"/></sheets></workbook>` },
+                { name: "xl/_rels/workbook.xml.rels", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+                { name: "xl/styles.xml", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>` },
+                { name: "xl/worksheets/sheet1.xml", content: sheet }
+            ];
+
+            const blob = enBuildZip(files);
+            const url = URL.createObjectURL(blob);
+            const t = new Date();
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `enerji_takip_${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}.xlsx`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function importEnergyFromExcel() {
+            const input = $("energy-excel-input");
+            if (input) input.click();
+        }
+
+        // ZIP içindeki dosyaları okur (stored ve deflate desteklenir)
+        async function enReadZip(buffer) {
+            const view = new DataView(buffer), bytes = new Uint8Array(buffer);
+            let eocd = -1;
+            for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+                if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+            }
+            if (eocd < 0) throw new Error("zip");
+            const count = view.getUint16(eocd + 10, true);
+            let pos = view.getUint32(eocd + 16, true);
+            const dec = new TextDecoder();
+            const entries = {};
+            for (let n = 0; n < count; n++) {
+                if (view.getUint32(pos, true) !== 0x02014b50) throw new Error("zip");
+                const method = view.getUint16(pos + 10, true);
+                const csize = view.getUint32(pos + 20, true);
+                const nlen = view.getUint16(pos + 28, true), elen = view.getUint16(pos + 30, true), clen = view.getUint16(pos + 32, true);
+                const lho = view.getUint32(pos + 42, true);
+                const name = dec.decode(bytes.subarray(pos + 46, pos + 46 + nlen));
+                entries[name] = { method, csize, lho };
+                pos += 46 + nlen + elen + clen;
+            }
+            const read = async (name) => {
+                const e = entries[name];
+                if (!e) return null;
+                const dataStart = e.lho + 30 + view.getUint16(e.lho + 26, true) + view.getUint16(e.lho + 28, true);
+                const raw = bytes.subarray(dataStart, dataStart + e.csize);
+                if (e.method === 0) return dec.decode(raw);
+                if (e.method !== 8 || typeof DecompressionStream === "undefined") throw new Error("zip");
+                const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+                return dec.decode(await new Response(stream).arrayBuffer());
+            };
+            return { read, has: (n) => !!entries[n] };
+        }
+
+        // Excel'deki bir sayfayı { satır: { sütunNo: { t, v } } } olarak okur
+        async function enReadSheet(buffer) {
+            const zip = await enReadZip(buffer);
+            const parse = (xml) => new DOMParser().parseFromString(xml, "application/xml");
+            const ns = (node, tag) => Array.from(node.getElementsByTagNameNS("*", tag));
+
+            const shared = [];
+            const sstXml = await zip.read("xl/sharedStrings.xml");
+            if (sstXml) ns(parse(sstXml), "si").forEach((si) => shared.push(ns(si, "t").map((t) => t.textContent).join("")));
+
+            let sheetPath = "xl/worksheets/sheet1.xml";
+            const wbXml = await zip.read("xl/workbook.xml");
+            const relXml = await zip.read("xl/_rels/workbook.xml.rels");
+            if (wbXml && relXml) {
+                const sheets = ns(parse(wbXml), "sheet");
+                const pick = sheets.find((x) => (x.getAttribute("name") || "").toLowerCase() === "enerji takip") || sheets[0];
+                if (pick) {
+                    const rid = pick.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id") || pick.getAttribute("r:id");
+                    const rel = ns(parse(relXml), "Relationship").find((r) => r.getAttribute("Id") === rid);
+                    if (rel) {
+                        let target = rel.getAttribute("Target") || "";
+                        sheetPath = target.startsWith("/") ? target.slice(1) : "xl/" + target.replace(/^\.\//, "");
+                    }
+                }
+            }
+            const sheetXml = await zip.read(sheetPath);
+            if (!sheetXml) throw new Error("sheet");
+
+            const rows = [];
+            ns(parse(sheetXml), "c").forEach((c) => {
+                const m = /^([A-Z]+)(\d+)$/.exec(c.getAttribute("r") || "");
+                if (!m) return;
+                const col = m[1].split("").reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+                const row = parseInt(m[2]) - 1;
+                const type = c.getAttribute("t");
+                const vEl = ns(c, "v")[0];
+                let cell = null;
+                if (type === "inlineStr") cell = { t: "s", v: ns(c, "t").map((t) => t.textContent).join("") };
+                else if (type === "s") cell = vEl ? { t: "s", v: shared[parseInt(vEl.textContent)] ?? "" } : null;
+                else if (type === "str") cell = vEl ? { t: "s", v: vEl.textContent } : null;
+                else if (type === "e" || type === "b") cell = null;
+                else if (vEl && vEl.textContent !== "") cell = { t: "n", v: Number(vEl.textContent) };
+                if (cell) (rows[row] = rows[row] || {})[col] = cell;
+            });
+            return rows;
+        }
+
+        const enAscii = (str) => String(str).toLocaleLowerCase("tr").replace(/ş/g, "s").replace(/ı/g, "i").replace(/ğ/g, "g")
+            .replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c");
+
+        // Dönem hücresini { y, m } olarak çözer ("Ocak 2025", "2025-01", "01.2025", Excel tarihi)
+        function enParsePeriod(cell) {
+            if (!cell) return null;
+            let y = 0, m = 0;
+            if (cell.t === "n") {
+                if (cell.v > 20000 && cell.v < 80000) {
+                    const d = new Date(Math.round((cell.v - 25569) * 86400000));
+                    y = d.getUTCFullYear(); m = d.getUTCMonth() + 1;
+                }
+            } else {
+                const txt = String(cell.v).trim();
+                let r;
+                if ((r = /^(\d{4})\s*[-\/.]\s*(\d{1,2})$/.exec(txt))) { y = +r[1]; m = +r[2]; }
+                else if ((r = /^(\d{1,2})\s*[-\/.]\s*(\d{4})$/.exec(txt))) { m = +r[1]; y = +r[2]; }
+                else {
+                    const yr = /(?:^|\D)((?:19|20)\d{2})(?:\D|$)/.exec(txt);
+                    const words = enAscii(txt).split(/[^a-z]+/).filter((w) => w.length >= 3);
+                    const names = MONTHS.map(enAscii);
+                    const idx = names.findIndex((n) => words.some((w) => n === w || (w.length === 3 && n.startsWith(w))));
+                    if (yr && idx >= 0) { y = +yr[1]; m = idx + 1; }
+                }
+            }
+            return (y >= 2000 && y <= 2100 && m >= 1 && m <= 12) ? { y, m } : null;
+        }
+
+        // Tutar hücresini sayıya (ya da boşsa null'a) çevirir; "1.234,56 TL" gibi metinleri de anlar
+        function enParseAmount(cell) {
+            if (!cell) return null;
+            if (cell.t === "n") return Number.isFinite(cell.v) ? Math.max(0, cell.v) : null;
+            let txt = String(cell.v).replace(/TL|₺|\s/gi, "");
+            if (!txt) return null;
+            if (txt.includes(",")) txt = txt.replace(/\./g, "").replace(",", ".");
+            else if (/^\d{1,3}(\.\d{3})+$/.test(txt)) txt = txt.replace(/\./g, "");
+            const n = parseFloat(txt);
+            return Number.isFinite(n) ? Math.max(0, n) : null;
+        }
+
+        async function handleEnergyExcelFile(event) {
+            const input = event.target;
+            const file = input.files && input.files[0];
+            input.value = "";                       // aynı dosya tekrar seçilebilsin
+            if (!file) return;
+
+            let rows;
+            try {
+                rows = await enReadSheet(await file.arrayBuffer());
+            } catch (err) {
+                console.warn("Excel okunamadı:", err);
+                await uiAlert("Dosya okunamadı. Lütfen geçerli bir Excel (.xlsx) dosyası seçin.");
+                return;
+            }
+
+            const imported = new Map();
+            let skipped = 0;
+            rows.forEach((row) => {
+                if (!row) return;
+                const per = enParsePeriod(row[0]);
+                if (!per) return;                   // başlık satırı ve dönem içermeyen satırlar atlanır
+                const vals = [];
+                ENERGY_GROUPS.forEach((g, gi) => ENERGY_KEYS.forEach((k, ki) => vals.push(enParseAmount(row[1 + gi * 3 + ki]))));
+                if (vals.every((v) => v === null)) { skipped++; return; }
+                imported.set(`${per.y}-${pad2(per.m)}`, { per, vals });
+            });
+
+            if (!imported.size) {
+                await uiAlert("Dosyada aktarılabilir fatura dönemi bulunamadı.\n\nBeklenen düzen: A sütunu Dönem (örn. Ocak 2025), B-D Okul (Elektrik, Su, Doğalgaz), E-G Pansiyon (Elektrik, Su, Doğalgaz). \"Excel'e Aktar\" ile oluşan dosya bu düzendedir.");
+                return;
+            }
+
+            const periods = appData.energy.periods;
+            const overwrite = Array.from(imported.keys()).filter((id) => periods.some((p) => p.id === id)).length;
+            const msg = `${imported.size} fatura dönemi Excel dosyasından alınacak` +
+                (overwrite ? ` (${overwrite} tanesi mevcut dönemin üzerine yazılacak)` : "") +
+                (skipped ? `; ${skipped} boş satır atlandı` : "") + ". Devam edilsin mi?";
+            if (!(await uiConfirm(msg, { okText: "İçe aktar" }))) return;
+
+            imported.forEach(({ per, vals }, id) => {
+                let p = periods.find((x) => x.id === id);
+                if (!p) {
+                    p = { id, name: `${MONTHS[per.m - 1]} ${per.y}`, okul: { elektrik: null, su: null, gaz: null }, pansiyon: { elektrik: null, su: null, gaz: null } };
+                    periods.push(p);
+                }
+                let i = 0;
+                ENERGY_GROUPS.forEach((g) => ENERGY_KEYS.forEach((k) => { p[g][k] = vals[i++]; }));
+            });
+            periods.sort((a, b) => a.id.localeCompare(b.id));
+            energySelectedId = Array.from(imported.keys()).sort().pop();
+            markEnergyDirty();
+            renderEnergyAdmin();
+            renderEnergyArchive();
+            await uiAlert(`${imported.size} dönem içe aktarıldı. Kalıcı olması için "Enerji Verilerini Kaydet" butonuna basın.`);
         }
     </script>
 </body>
