@@ -533,7 +533,7 @@
                     <!-- Ayarlar şifresi (PIN): bu bilgisayara özeldir, anında geçerli olur -->
                     <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 space-y-2">
                         <div class="text-xs font-bold text-teal-400 uppercase tracking-wider"><i class="fa-solid fa-lock mr-1.5"></i>Ayarlar Şifresi (PIN)</div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">PIN belirlerseniz ayarlar penceresi her açılışta PIN sorar. 5 hatalı denemeden sonra 60 saniye kilitlenir. PIN yalnızca bu bilgisayar için geçerlidir (yedeğe ve buluta girmez); diğer bilgisayarlarda ayrıca belirleyin.</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">PIN belirlerseniz ayarlar penceresi her açılışta PIN sorar. 5 hatalı denemeden sonra 60 saniye kilitlenir. PIN buluta gönderilmez, yalnızca bu bilgisayarda tutulur; ancak "Yedek İndir" dosyasına (şifreli özet olarak) eklenir ve yedek yüklenince geri gelir. Diğer bilgisayarlarda ayrıca belirleyin.</p>
                         <div class="flex flex-wrap items-center gap-2">
                             <input type="password" id="cfg-pin-new" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="Yeni PIN (4-8 rakam)" class="bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-white focus:outline-none focus:border-teal-400">
                             <button onclick="saveAdminPin()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition">PIN'i Kaydet</button>
@@ -742,7 +742,7 @@
                         </div>
                         <p class="text-[11px] text-slate-400 leading-relaxed">
                             Bir bilgisayarda <b class="text-slate-200">Kaydet</b> dediğiniz veriler (ayarlar, nöbet, duyuru, slayt, logo, enerji faturaları) buluta gönderilir.
-                            Aynı veritabanına bağlı diğer bilgisayarlar ve web sitesi, yaklaşık 30 saniye içinde güncellemeyi otomatik alır.
+                            Aynı veritabanına bağlı diğer bilgisayarlar ve web sitesi, yaklaşık 30 saniye içinde güncellemeyi otomatik alır. <b class="text-amber-300">Yalnızca sol/sağ logolar buluta gönderilmez</b> (her bilgisayarda ayrı yüklenir); slayt görselleri dahil diğer tüm içerik eşitlenir. Tam yedek için "Yedek İndir (JSON)" kullanın: logolar, PIN ve bağlantı bilgisi dahil her şey o dosyada bulunur.
                         </p>
 
                         <!-- Bağlantı kayıtlıyken: adres ve anahtar ekranda gösterilmez -->
@@ -1437,7 +1437,12 @@
         }
 
         // Yerel kayıttan sonra: sürümü artır ve buluta gönderimi planla
-        function afterLocalSave() { markDirty(); scheduleCloudPush(); }
+        // Yalnızca logo değiştiyse (buluta giden veri aynıysa) buluta gönderim YAPILMAZ
+        function afterLocalSave() {
+            if (localCloudSig() === localStorage.getItem(SYNC_SIG_KEY)) return;
+            markDirty();
+            scheduleCloudPush();
+        }
 
         function persist(bump = true) {
             try {
@@ -1508,7 +1513,15 @@
         /* ============================================================
            LOGOLAR
            ============================================================ */
+        // Dosyaya GÖMÜLÜ varsayılan logolar (base64 "data:image/png;base64,..." metni). Boş bırakılırsa mezuniyet şapkası simgesi görünür.
+        // Panelden logo yüklenmediyse / "Varsayılana Sıfırla" yapıldıysa bunlar gösterilir; yedeğe ve buluta ayrıca girmez (zaten dosyanın içindedir).
+        const EMBEDDED_LOGOS = {
+            left: "",
+            right: ""
+        };
+
         function updateLogoDisplay(side, dataUrl) {
+            dataUrl = dataUrl || EMBEDDED_LOGOS[side] || "";
             const box = $(`${side}-logo-display`);
             const icon = $(`${side}-logo-icon`);
             const img = $(`${side}-logo-img`);
@@ -1843,10 +1856,12 @@
                 const img = document.createElement("img");
                 img.decoding = "async";
                 img.className = `w-full h-full ${FIT_CLASSES[slide.fitMode] || FIT_CLASSES.contain}`;
-                img.src = slide.imageData || slide.url;
+                const imgSrc = slide.imageData || slide.url;
+                if (imgSrc) img.src = imgSrc;
 
-                // Görsel açılmazsa boş ekranda beklemek yerine sıradaki slayta geç
+                // Görsel açılmazsa (ya da bu bilgisayarda yoksa) boş ekranda beklemek yerine sıradaki slayta geç
                 const idx = currentSlideIndex;
+                if (!imgSrc) setTimeout(() => { if (idx === currentSlideIndex && (appData.slides || []).length > 1) nextSlide(); }, 1500);
                 img.onerror = () => setTimeout(() => {
                     if (idx === currentSlideIndex && (appData.slides || []).length > 1) nextSlide();
                 }, 1500);
@@ -2501,6 +2516,10 @@
             if (syncConfig.url && syncConfig.key) {
                 header._sync = { enabled: syncConfig.enabled !== false, url: syncConfig.url, key: syncConfig.key };
             }
+            // Ayarlar şifresi (PIN): düz metin değil, tuzlu SHA-256 özeti olarak yedeğe eklenir
+            const pinCfg = getPinConfig();
+            if (pinCfg) header._pin = { salt: pinCfg.salt, hash: pinCfg.hash };
+            // Offline yedek TAM yedektir: logolar, slayt görselleri, nöbet, duyuru, enerji, PIN ve bulut bağlantısı dahil
             const payload = Object.assign(header, saved);
 
             // Blob kullanılır: logolar büyük olduğunda data: bağlantısı tarayıcıda sorun çıkarabilir
@@ -2550,9 +2569,15 @@
                 delete parsed._sync;
                 const syncValid = !!(backupSync && isValidSyncUrl(backupSync.url) && isValidSyncKey(backupSync.key));
 
-                const syncNote = syncValid
-                    ? "\n\nYedekte bulut eşitleme bilgileri de var: bu bilgisayar o veritabanına bağlanacak ve yedekteki veriler buluta da gönderilecek."
-                    : "";
+                // Yedekte ayarlar şifresi (PIN) varsa ayrılır
+                const backupPin = parsed._pin;
+                delete parsed._pin;
+                const pinValid = !!(backupPin && typeof backupPin.salt === "string" && /^[0-9a-f]{8,64}$/i.test(backupPin.salt)
+                    && typeof backupPin.hash === "string" && /^[0-9a-f]{64}$/i.test(backupPin.hash));
+
+                const syncNote = (syncValid
+                    ? "\n\nYedekte bulut eşitleme bilgileri de var: bu bilgisayar o veritabanına bağlanacak ve yedekteki veriler buluta da gönderilecek (logolar buluta gönderilmez, yalnızca bu bilgisayarda tutulur)."
+                    : "") + (pinValid ? "\n\nYedekte ayarlar şifresi (PIN) de var: bu bilgisayarın PIN'i yedekteki PIN ile değişecek." : "");
                 if (!(await uiConfirm("Mevcut tüm pano ayarları, nöbet çizelgesi, slaytlar, enerji faturaları ve logolar yedekteki verilerle DEĞİŞTİRİLECEK. Devam edilsin mi?" + syncNote, { okText: "Yedeği yükle" }))) return;
 
                 try {
@@ -2568,6 +2593,13 @@
                     syncConfig = { enabled: true, url: String(backupSync.url).replace(/\/+$/, ""), key: backupSync.key };
                     saveSyncConfig();
                     updateSyncBadge();
+                }
+
+                // Ayarlar şifresi (PIN) yedekten geri yüklenir
+                if (pinValid) {
+                    try { localStorage.setItem(PIN_KEY, JSON.stringify({ salt: backupPin.salt, hash: backupPin.hash })); } catch (err) { /* yoksay */ }
+                    setPinLock({ fails: 0, until: 0 });
+                    renderPinUi();
                 }
 
                 loadData();
@@ -2662,12 +2694,53 @@
         const timeNow = () => { const t = new Date(); return `${pad2(t.getHours())}:${pad2(t.getMinutes())}:${pad2(t.getSeconds())}`; };
 
         // Bu bilgisayardaki KAYDEDİLMİŞ veriyi buluta yazar. Sürüm numarasını bilgisayar saati değil Firebase SUNUCUSU verir.
+        // ---- Buluta gidecek veri: yalnızca sol/sağ logo HARİÇ ----
+        // Logolar yalnızca bilgisayarda (ve "Yedek İndir" JSON dosyasında) tutulur. İçerikle ilgili diğer her şey
+        // (slayt görselleri dahil) buluta gider; böylece her yönetim bilgisayarı aynı içeriği görür.
+        const SYNC_SIG_KEY = "bfl_lcd_sync_sig";          // son eşitlenen "buluta giden" verinin parmak izi
+
+        function stripForCloud(data) {
+            const d = JSON.parse(JSON.stringify(data));
+            delete d.leftLogoData;
+            delete d.rightLogoData;
+            return d;
+        }
+
+        // Buluttan gelen veriyi, bu bilgisayardaki logolarla birleştirir (bulut logoları taşımaz; yerel olanlar korunur)
+        function mergeCloudWithLocal(cloud, local) {
+            const out = Object.assign({}, cloud);
+            const l = (local && typeof local === "object") ? local : {};
+            out.leftLogoData = typeof l.leftLogoData === "string" ? l.leftLogoData : "";
+            out.rightLogoData = typeof l.rightLogoData === "string" ? l.rightLogoData : "";
+            return out;
+        }
+
+        // Kısa, hızlı parmak izi (djb2): metnin değişip değişmediğini anlamak için
+        function quickHash(str) {
+            let h = 5381;
+            for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+            return String(h >>> 0) + ":" + str.length;
+        }
+
+        // Yerel kayıttaki verinin "buluta giden kısmının" parmak izi (logo değişikliği izi değiştirmez)
+        function localCloudSig() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? quickHash(JSON.stringify(stripForCloud(JSON.parse(raw)))) : "";
+            } catch (e) { return ""; }
+        }
+        const saveCloudSig = () => { try { localStorage.setItem(SYNC_SIG_KEY, localCloudSig()); } catch (e) { /* yoksay */ } };
+
         async function pushToCloud() {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) { clearDirty(); return; }
-            await syncFetch(syncUrl(""), { method: "PUT", body: `{"rev":{".sv":"timestamp"},"data":${raw}}` });
+            let cloudJson;
+            try { cloudJson = JSON.stringify(stripForCloud(JSON.parse(raw))); }
+            catch (e) { throw new Error("Yerel veri okunamadı."); }
+            await syncFetch(syncUrl(""), { method: "PUT", body: `{"rev":{".sv":"timestamp"},"data":${cloudJson}}` });
             const rev = Number(await syncFetch(syncUrl("/rev"))) || 0;       // sunucunun yazdığı sürüm
             setBaseRev(rev);
+            saveCloudSig();
             clearDirty();
             setSyncStatus(`✓ Buluta gönderildi (${timeNow()})`, "ok");
         }
@@ -2678,12 +2751,16 @@
             if (!doc || typeof doc !== "object" || !doc.data || typeof doc.data !== "object" || Array.isArray(doc.data)) {
                 throw new Error("Bulutta geçerli veri bulunamadı.");
             }
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doc.data)); }
+            // Bulut logoları/slayt görsellerini taşımaz: bu bilgisayardakiler korunur
+            let local = null;
+            try { local = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { local = null; }
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mergeCloudWithLocal(doc.data, local))); }
             catch (e) { throw new Error("Veriler bu bilgisayarın belleğine sığmadı."); }
             setBaseRev(Number(doc.rev) || 0);
             clearDirty();
 
             loadData();          // veriyi doğrular/ayıklar (sanitizeData) ve eksik alanları tamamlar
+            saveCloudSig();      // doğrulanmış yerel biçimin parmak izi kaydedilir
             renderDutySchedule();
             renderNewsFeed();
             if (JSON.stringify(appData.slides) !== activeSlidesJson) {
