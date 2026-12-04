@@ -694,7 +694,7 @@
                         </div>
 
                         <p class="text-[11px] text-slate-400 leading-relaxed">
-                            Tutarları TL olarak girin. Tüm alanları dolu olmayan dönemler ("eksik") panoda gösterilmez. Bir önceki dönemle karşılaştırma otomatik yapılır.
+                            Tutarları TL olarak girin. Tüm alanları dolu olmayan dönemler ("eksik") de panoda gösterilir; girilen tutarlar toplanır, girilmeyenler "—" görünür. Bir önceki dönemle karşılaştırma otomatik yapılır.
                             Birden fazla ay girebilirsiniz; her girişten sonra <b class="text-slate-200">Enerji Verilerini Kaydet</b> butonuna basmanız yeterlidir, panel açık kalır.
                             Slayt gösterisine eklemek için "Slayt Gösterisi" sekmesinde yeni bir slayt ekleyip türünü <b class="text-slate-200">Enerji Takip Verileri</b> seçin.
                         </p>
@@ -1343,7 +1343,10 @@
         // Kayıttan, yedekten ya da buluttan gelen HER veri bu tek fonksiyondan geçer: türleri düzeltir, bozuk öğeleri ayıklar, sınırları uygular.
         function sanitizeData(src) {
             const d = (src && typeof src === "object" && !Array.isArray(src)) ? src : {};
-            const hasSchema = Number(d.schemaVersion) >= SCHEMA_VERSION;     // bulut boş dizileri saklamaz: şemalı veride eksik dizi = boş dizi
+            // Sağlıklı bir kayıtta okul adı ve yazı boyutu her zaman bulunur; ikisi de yoksa kayıt eksiktir (yalnızca tek alan kaydedilmiş),
+            // bu durumda eksik diziler boş sayılmaz, varsayılanla tamamlanır (slaytlar kaybolmuş gibi görünmez)
+            const isPartialRecord = typeof d.schoolName !== "string" && typeof d.marqueeFontSize !== "number";
+            const hasSchema = Number(d.schemaVersion) >= SCHEMA_VERSION && !isPartialRecord;     // bulut boş dizileri saklamaz: şemalı veride eksik dizi = boş dizi
 
             const str = (v, max, def = "") => (typeof v === "string" ? v.slice(0, max) : (typeof v === "number" ? String(v).slice(0, max) : def));
             const num = (v, min, max, def) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(Math.max(n, min), max) : def; };
@@ -1469,7 +1472,11 @@
         function persistPartial(keys) {
             let stored = null;
             try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { stored = null; }
-            if (!stored || typeof stored !== "object" || Array.isArray(stored)) stored = { schemaVersion: SCHEMA_VERSION };
+            // Henüz hiç kayıt yoksa taban olarak panelin açıldığı andaki tam veri alınır (yalnızca tek alanlı eksik kayıt oluşmaz)
+            if (!stored || typeof stored !== "object" || Array.isArray(stored)) {
+                stored = adminSnapshot ? JSON.parse(adminSnapshot) : JSON.parse(JSON.stringify(appData));
+                stored.schemaVersion = SCHEMA_VERSION;
+            }
 
             const copy = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
             let changed = false;
@@ -2593,10 +2600,11 @@
                     : "Mevcut tüm pano ayarları, nöbet çizelgesi, slaytlar ve logolar yedekteki verilerle DEĞİŞTİRİLECEK. Enerji takip verileri bu yedekte bulunmadığından mevcut enerji verileriniz KORUNACAK.";
                 if (!(await uiConfirm(replaceNote + " Devam edilsin mi?" + syncNote, { okText: "Yedeği yükle" }))) return;
 
+                let keepEnergy = null;
                 if (!backupHasEnergy) {
                     let cur = null;
                     try { cur = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (err) { /* yoksay */ }
-                    parsed.energy = (cur && cur.energy && Array.isArray(cur.energy.periods)) ? cur.energy : clone(appData.energy);
+                    keepEnergy = (cur && cur.energy && Array.isArray(cur.energy.periods)) ? cur.energy : clone(appData.energy);
                 }
 
                 try {
@@ -2622,6 +2630,7 @@
                 }
 
                 loadData();
+                if (keepEnergy) { appData.energy = keepEnergy; normalizeEnergy(); }   // yedekte enerji yoksa mevcut enerji verileri korunur
                 persist(false);
                 markDirty(true);              // yedekten gelen veri geçerli sayılır ve (çakışma sorulmadan) buluta da gönderilir
                 scheduleCloudPush();
@@ -3038,8 +3047,14 @@
             return ENERGY_GROUPS.every((g) => ENERGY_KEYS.every((k) => Number.isFinite(p[g][k])));
         }
 
+        // En az bir tutarı girilmiş mi? (eksik veri olsa bile dönem slaytta gösterilir)
+        function periodHasData(p) {
+            return ENERGY_GROUPS.some((g) => ENERGY_KEYS.some((k) => Number.isFinite(p[g][k])));
+        }
+
+        // Slaytta gösterilebilecek dönemler: en az bir tutarı olanlar
         function energyCompletePeriods() {
-            return ((appData.energy && appData.energy.periods) || []).filter(isPeriodComplete);
+            return ((appData.energy && appData.energy.periods) || []).filter(periodHasData);
         }
 
         // Slayt için gösterilecek dönem ve bir önceki dönem
@@ -3057,7 +3072,8 @@
         }
 
         const fmtTL = (v) => Number(v || 0).toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " TL";
-        const sumEnergy = (g) => g.elektrik + g.su + g.gaz;
+        const sumEnergy = (g) => ENERGY_KEYS.reduce((t, k) => t + (Number.isFinite(g[k]) ? g[k] : 0), 0);   // girilmemiş (boş) tutarlar toplama katılmaz
+        const fmtTLorDash = (v) => (Number.isFinite(v) ? fmtTL(v) : "—");   // girilmemiş tutar slaytta "—" görünür
 
         function buildEnergyHTML({ cur, prev }) {
             if (!cur) {
@@ -3073,9 +3089,9 @@
                 <div class="en-card ${cls}">
                     <div class="en-head"><i class="fa-solid ${icon}"></i><span>${title}</span></div>
                     <div class="en-items">
-                        <div class="en-item"><div class="en-item-label" style="color:#f59e0b"><i class="fa-solid fa-bolt"></i> Elektrik</div><div class="en-item-value">${fmtTL(g.elektrik)}</div></div>
-                        <div class="en-item"><div class="en-item-label" style="color:#3b82f6"><i class="fa-solid fa-droplet"></i> Su</div><div class="en-item-value">${fmtTL(g.su)}</div></div>
-                        <div class="en-item"><div class="en-item-label" style="color:#ea580c"><i class="fa-solid fa-fire"></i> Doğalgaz</div><div class="en-item-value">${fmtTL(g.gaz)}</div></div>
+                        <div class="en-item"><div class="en-item-label" style="color:#f59e0b"><i class="fa-solid fa-bolt"></i> Elektrik</div><div class="en-item-value">${fmtTLorDash(g.elektrik)}</div></div>
+                        <div class="en-item"><div class="en-item-label" style="color:#3b82f6"><i class="fa-solid fa-droplet"></i> Su</div><div class="en-item-value">${fmtTLorDash(g.su)}</div></div>
+                        <div class="en-item"><div class="en-item-label" style="color:#ea580c"><i class="fa-solid fa-fire"></i> Doğalgaz</div><div class="en-item-value">${fmtTLorDash(g.gaz)}</div></div>
                     </div>
                     <div class="en-total">
                         <span class="en-total-label"><i class="fa-solid fa-wallet"></i> Toplam Harcama</span>
@@ -3306,7 +3322,7 @@
 
             $("energy-archive-body").innerHTML = rows.map(({ p, idx }) => {
                 const complete = isPeriodComplete(p);
-                const total = complete ? fmtTL(sumEnergy(p.okul) + sumEnergy(p.pansiyon)) : "—";
+                const total = periodHasData(p) ? fmtTL(sumEnergy(p.okul) + sumEnergy(p.pansiyon)) : "—";
                 const cells = ENERGY_GROUPS.map((g, gi) => ENERGY_KEYS.map((k, ki) => `
                     <td class="p-1 ${ki === 0 ? "border-l border-slate-800" : ""}">
                         <input type="number" min="0" step="0.01" value="${p[g][k] === null ? "" : p[g][k]}" onchange="setEnergyArchiveValue(${idx}, '${g}', '${k}', this)" class="${inputCls}">
@@ -3331,7 +3347,7 @@
             input.value = val === null ? "" : val;
 
             const complete = isPeriodComplete(p);
-            setText($(`en-arch-total-${idx}`), complete ? fmtTL(sumEnergy(p.okul) + sumEnergy(p.pansiyon)) : "—");
+            setText($(`en-arch-total-${idx}`), periodHasData(p) ? fmtTL(sumEnergy(p.okul) + sumEnergy(p.pansiyon)) : "—");
             const badge = $(`en-arch-badge-${idx}`);
             if (badge) badge.classList.toggle("hidden", complete);
             markEnergyDirty();
@@ -3435,7 +3451,7 @@
                     if (Number.isFinite(v)) cells += `<c r="${enColName(ci)}${r}" s="2"><v>${v}</v></c>`;
                     ci++;
                 }));
-                if (isPeriodComplete(p)) cells += `<c r="H${r}" s="2"><v>${sumEnergy(p.okul) + sumEnergy(p.pansiyon)}</v></c>`;
+                if (periodHasData(p)) cells += `<c r="H${r}" s="2"><v>${sumEnergy(p.okul) + sumEnergy(p.pansiyon)}</v></c>`;
                 rows += `<row r="${r}">${cells}</row>`;
             });
 
