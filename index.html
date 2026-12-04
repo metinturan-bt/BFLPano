@@ -102,6 +102,7 @@
         .en-narrow .en-cards { grid-template-columns: 1fr; flex: none; }
         .en-narrow .en-banner { flex: none; flex-direction: column; align-items: stretch; }
         .en-narrow .en-compare { justify-content: space-around; }
+        .en-narrow .en-cmps { grid-template-columns: 1fr; }
         .en-narrow .en-status { max-width: none; }
         .en-narrow .en-status-desc { max-width: none; }
         .en-narrow .en-tips { flex: none; }
@@ -204,6 +205,16 @@
         .en-status-amount{font-size:1.25em;font-weight:900;white-space:nowrap}
         .en-status-pct{font-size:.8em;font-weight:700;margin-left:.3em}
         .en-status-desc{display:block;font-size:.75em;font-weight:600;line-height:1.2;max-width:14em}
+        .en-cmps{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
+        .en-cmp{display:flex;flex-direction:column;gap:.22em;border:1px solid;border-radius:.8em;padding:.5em .7em;min-width:0}
+        .en-cmp.good{background:#ecfdf5;border-color:#6ee7b7;color:#047857}
+        .en-cmp.bad{background:#fff1f2;border-color:#fda4af;color:#be123c}
+        .en-cmp.neutral{background:#f1f5f9;border-color:#cbd5e1;color:#475569}
+        .en-cmp-head{font-size:1em;font-weight:900;display:flex;align-items:center;gap:.4em}
+        .en-cmp-months{font-size:.8em;font-weight:700;color:#64748b}
+        .en-cmp-values{font-size:1.25em;font-weight:900;color:#0B192C;line-height:1.2}
+        .en-cmp-values small{font-size:.7em;font-weight:800;color:#64748b}
+        .en-cmp-status{display:flex;align-items:center;gap:.4em;font-size:.85em;font-weight:800;line-height:1.2}
         .en-tips{flex:1.25;background:rgba(255,251,235,.85);border:1px solid #fcd34d;border-radius:1em;padding:.75em .9em;display:flex;flex-direction:column;gap:.55em}
         .en-tips-head{display:flex;align-items:center;gap:.6em;border-bottom:1px solid #fde68a;padding-bottom:.45em;font-weight:900;color:#451a03;font-size:1.05em}
         .en-tips-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:.55em}
@@ -664,37 +675,37 @@
                             <div class="bg-slate-950 border border-sky-700/50 rounded-lg p-3 space-y-2">
                                 <div class="text-xs font-bold text-sky-400 flex items-center gap-1.5 border-b border-slate-800 pb-1.5"><i class="fa-solid fa-school"></i> Okul Faturaları</div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Elektrik (TL)</label>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Elektrik (kWh)</label>
                                 <input type="number" id="en-in-okul-elektrik" min="0" step="0.01" onchange="setEnergyValue('okul', 'elektrik', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs font-bold text-white focus:outline-none focus:border-teal-400">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Su (TL)</label>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Su (m³)</label>
                                 <input type="number" id="en-in-okul-su" min="0" step="0.01" onchange="setEnergyValue('okul', 'su', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs font-bold text-white focus:outline-none focus:border-teal-400">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Doğalgaz (TL)</label>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Doğalgaz (m³)</label>
                                 <input type="number" id="en-in-okul-gaz" min="0" step="0.01" onchange="setEnergyValue('okul', 'gaz', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs font-bold text-white focus:outline-none focus:border-teal-400">
                             </div>
                             </div>
                             <div class="bg-slate-950 border border-emerald-700/50 rounded-lg p-3 space-y-2">
                                 <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 border-b border-slate-800 pb-1.5"><i class="fa-solid fa-bed"></i> Pansiyon Faturaları</div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Elektrik (TL)</label>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Elektrik (kWh)</label>
                                 <input type="number" id="en-in-pansiyon-elektrik" min="0" step="0.01" onchange="setEnergyValue('pansiyon', 'elektrik', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs font-bold text-white focus:outline-none focus:border-teal-400">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Su (TL)</label>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Su (m³)</label>
                                 <input type="number" id="en-in-pansiyon-su" min="0" step="0.01" onchange="setEnergyValue('pansiyon', 'su', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs font-bold text-white focus:outline-none focus:border-teal-400">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Doğalgaz (TL)</label>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Doğalgaz (m³)</label>
                                 <input type="number" id="en-in-pansiyon-gaz" min="0" step="0.01" onchange="setEnergyValue('pansiyon', 'gaz', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs font-bold text-white focus:outline-none focus:border-teal-400">
                             </div>
                             </div>
                         </div>
 
                         <p class="text-[11px] text-slate-400 leading-relaxed">
-                            Tutarları TL olarak girin. Tüm alanları dolu olmayan dönemler ("eksik") de panoda gösterilir; girilen tutarlar toplanır, girilmeyenler "—" görünür. Bir önceki dönemle karşılaştırma otomatik yapılır.
+                            Tüketimi birim cinsinden girin: elektrik kWh, su ve doğalgaz m³. Tüm alanları dolu olmayan dönemler ("eksik") de panoda gösterilir; girilmeyenler "—" görünür. Elektrik, su ve doğalgaz, bir önceki veri girilen dönemle kendi aralarında otomatik karşılaştırılır.
                             Birden fazla ay girebilirsiniz; her girişten sonra <b class="text-slate-200">Enerji Verilerini Kaydet</b> butonuna basmanız yeterlidir, panel açık kalır.
                             Slayt gösterisine eklemek için "Slayt Gösterisi" sekmesinde yeni bir slayt ekleyip türünü <b class="text-slate-200">Enerji Takip Verileri</b> seçin.
                         </p>
@@ -712,12 +723,11 @@
                                         <th rowspan="2" class="p-2 text-left text-amber-400">Dönem</th>
                                         <th colspan="3" class="p-1.5 text-center text-sky-400 border-l border-slate-800">Okul</th>
                                         <th colspan="3" class="p-1.5 text-center text-emerald-400 border-l border-slate-800">Pansiyon</th>
-                                        <th rowspan="2" class="p-2 text-right border-l border-slate-800">Toplam</th>
                                         <th rowspan="2" class="p-2 w-8"></th>
                                     </tr>
                                     <tr class="bg-slate-900 text-[10px] text-slate-400 uppercase">
-                                        <th class="p-1 border-l border-slate-800">Elektrik</th><th class="p-1">Su</th><th class="p-1">Doğalgaz</th>
-                                        <th class="p-1 border-l border-slate-800">Elektrik</th><th class="p-1">Su</th><th class="p-1">Doğalgaz</th>
+                                        <th class="p-1 border-l border-slate-800">Elektrik <span style="text-transform:none">(kWh)</span></th><th class="p-1">Su <span style="text-transform:none">(m³)</span></th><th class="p-1">Doğalgaz <span style="text-transform:none">(m³)</span></th>
+                                        <th class="p-1 border-l border-slate-800">Elektrik <span style="text-transform:none">(kWh)</span></th><th class="p-1">Su <span style="text-transform:none">(m³)</span></th><th class="p-1">Doğalgaz <span style="text-transform:none">(m³)</span></th>
                                     </tr>
                                 </thead>
                                 <tbody id="energy-archive-body"></tbody>
@@ -3057,31 +3067,48 @@
             return ((appData.energy && appData.energy.periods) || []).filter(periodHasData);
         }
 
-        // Slayt için gösterilecek dönem ve bir önceki dönem
+        const ENERGY_UNITS = { elektrik: "kWh", su: "m³", gaz: "m³" };
+        const ENERGY_LABELS = { elektrik: "Elektrik", su: "Su", gaz: "Doğalgaz" };
+        const ENERGY_ICONS = { elektrik: ["fa-bolt", "#f59e0b"], su: ["fa-droplet", "#3b82f6"], gaz: ["fa-fire", "#ea580c"] };
+
+        // Bir dönemin belirli bir kaleminin Okul + Pansiyon toplamı (ikisi de girilmemişse null)
+        function energyTypeValue(p, k) {
+            const vals = ENERGY_GROUPS.map((g) => p[g][k]).filter(Number.isFinite);
+            return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
+        }
+
+        // Slayt için gösterilecek veriler. Elektrik, su ve doğalgaz kendi aralarında kıyaslanır:
+        //  - slaytta özel bir ay seçildiyse her kalem için o ay,
+        //  - seçilmediyse her kalem için verisi olan SON ay baz alınır; önceki dönem, o kalemin bir önceki verili ayıdır.
         function getEnergyView(slide) {
-            const complete = energyCompletePeriods();
-            let cur = null;
-            if (slide.periodId && slide.periodId !== "latest") cur = complete.find((p) => p.id === slide.periodId) || null;
-            if (!cur) cur = complete[complete.length - 1] || null;
-            const i = cur ? complete.indexOf(cur) : -1;
-            return { cur, prev: i > 0 ? complete[i - 1] : null };
+            const withData = energyCompletePeriods();
+            let base = null;
+            if (slide.periodId && slide.periodId !== "latest") base = withData.find((p) => p.id === slide.periodId) || null;
+
+            const perType = {};
+            ENERGY_KEYS.forEach((k) => {
+                const list = withData.filter((p) => energyTypeValue(p, k) !== null);
+                const cur = base ? (list.find((p) => p.id === base.id) || null) : (list[list.length - 1] || null);
+                const i = cur ? list.indexOf(cur) : -1;
+                perType[k] = { cur, prev: i > 0 ? list[i - 1] : null };
+            });
+            return { perType, hasData: ENERGY_KEYS.some((k) => perType[k].cur) };
         }
 
         function energyHasData(slide) {
-            return !!getEnergyView(slide).cur;
+            return getEnergyView(slide).hasData;
         }
 
-        const fmtTL = (v) => Number(v || 0).toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " TL";
-        const sumEnergy = (g) => ENERGY_KEYS.reduce((t, k) => t + (Number.isFinite(g[k]) ? g[k] : 0), 0);   // girilmemiş (boş) tutarlar toplama katılmaz
-        const fmtTLorDash = (v) => (Number.isFinite(v) ? fmtTL(v) : "—");   // girilmemiş tutar slaytta "—" görünür
+        const fmtNum = (v) => Number(v || 0).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+        const fmtEnUnit = (v, k) => (Number.isFinite(v) ? `${fmtNum(v)} ${ENERGY_UNITS[k]}` : "—");   // girilmemiş değer "—" görünür
 
-        function buildEnergyHTML({ cur, prev }) {
-            if (!cur) {
+        function buildEnergyHTML({ perType, hasData }) {
+            if (!hasData) {
                 return `
                     <div class="en-empty">
                         <i class="fa-solid fa-bolt"></i>
                         <h3>Enerji Takip Verisi Yok</h3>
-                        <p>Ayarlar &gt; Enerji Takip bölümünden fatura bilgilerini girin.</p>
+                        <p>Ayarlar &gt; Enerji Takip bölümünden tüketim bilgilerini girin.</p>
                     </div>`;
             }
 
@@ -3089,80 +3116,55 @@
                 <div class="en-card ${cls}">
                     <div class="en-head"><i class="fa-solid ${icon}"></i><span>${title}</span></div>
                     <div class="en-items">
-                        <div class="en-item"><div class="en-item-label" style="color:#f59e0b"><i class="fa-solid fa-bolt"></i> Elektrik</div><div class="en-item-value">${fmtTLorDash(g.elektrik)}</div></div>
-                        <div class="en-item"><div class="en-item-label" style="color:#3b82f6"><i class="fa-solid fa-droplet"></i> Su</div><div class="en-item-value">${fmtTLorDash(g.su)}</div></div>
-                        <div class="en-item"><div class="en-item-label" style="color:#ea580c"><i class="fa-solid fa-fire"></i> Doğalgaz</div><div class="en-item-value">${fmtTLorDash(g.gaz)}</div></div>
-                    </div>
-                    <div class="en-total">
-                        <span class="en-total-label"><i class="fa-solid fa-wallet"></i> Toplam Harcama</span>
-                        <span class="en-total-value">${fmtTL(sumEnergy(g))}</span>
+                        ${ENERGY_KEYS.map((k) => {
+                            const cur = perType[k].cur;
+                            return `<div class="en-item"><div class="en-item-label" style="color:${ENERGY_ICONS[k][1]}"><i class="fa-solid ${ENERGY_ICONS[k][0]}"></i> ${ENERGY_LABELS[k]}</div><div class="en-item-value">${fmtEnUnit(cur ? cur[g][k] : null, k)}</div></div>`;
+                        }).join("")}
                     </div>
                 </div>`;
 
-            const curTotal = sumEnergy(cur.okul) + sumEnergy(cur.pansiyon);
-            let compareHTML, statusHTML;
-
-            if (prev) {
-                const prevTotal = sumEnergy(prev.okul) + sumEnergy(prev.pansiyon);
-                const diff = prevTotal - curTotal;
-                const pct = prevTotal > 0 ? (Math.abs(diff) / prevTotal * 100).toFixed(1).replace(".", ",") : "0";
-                compareHTML = `
-                    <div class="en-compare">
-                        <div><p class="en-mini-label">${escapeHtml(prev.name)}</p><p class="en-mini-value">${fmtTL(prevTotal)}</p></div>
-                        <i class="fa-solid fa-right-long" style="color:#94a3b8"></i>
-                        <div><p class="en-mini-label">${escapeHtml(cur.name)}</p><p class="en-mini-value">${fmtTL(curTotal)}</p></div>
-                    </div>`;
-                statusHTML = Math.abs(diff) < 0.005 ? `
-                    <div class="en-status neutral">
-                        <i class="fa-solid fa-equals en-status-icon"></i>
-                        <div>
-                            <span class="en-status-title">Değişim Yok</span>
-                            <span class="en-status-desc">Önceki dönemle aynı tutar harcandı.</span>
-                        </div>
-                    </div>` : diff > 0 ? `
-                    <div class="en-status good">
-                        <i class="fa-solid fa-leaf en-status-icon"></i>
-                        <div>
-                            <span class="en-status-title">Toplam Tasarruf</span>
-                            <span><span class="en-status-amount">${fmtTL(diff)}</span><span class="en-status-pct">(%${pct})</span></span>
-                            <span class="en-status-desc">Önceki döneme göre bu kadar tasarruf edildi.</span>
-                        </div>
-                    </div>` : `
-                    <div class="en-status bad">
-                        <i class="fa-solid fa-triangle-exclamation en-status-icon"></i>
-                        <div>
-                            <span class="en-status-title">Harcanan Tutar Artışı</span>
-                            <span><span class="en-status-amount">${fmtTL(Math.abs(diff))}</span><span class="en-status-pct">(+%${pct})</span></span>
-                            <span class="en-status-desc">Önceki döneme göre bu kadar fazla harcama yapıldı.</span>
-                        </div>
-                    </div>`;
-            } else {
-                compareHTML = `
-                    <div class="en-compare">
-                        <div><p class="en-mini-label">${escapeHtml(cur.name)}</p><p class="en-mini-value">${fmtTL(curTotal)}</p></div>
-                    </div>`;
-                statusHTML = `
-                    <div class="en-status neutral">
-                        <i class="fa-solid fa-circle-info en-status-icon"></i>
-                        <div>
-                            <span class="en-status-title">İlk Dönem</span>
-                            <span class="en-status-desc">Karşılaştırma için önceki dönem verisi bulunmuyor.</span>
-                        </div>
-                    </div>`;
-            }
+            const compareBox = (k) => {
+                const { cur, prev } = perType[k];
+                const head = `<div class="en-cmp-head"><i class="fa-solid ${ENERGY_ICONS[k][0]}" style="color:${ENERGY_ICONS[k][1]}"></i><span>${ENERGY_LABELS[k]}</span></div>`;
+                const unit = ENERGY_UNITS[k];
+                if (!cur) {
+                    return `<div class="en-cmp neutral">${head}
+                        <div class="en-cmp-months">&nbsp;</div><div class="en-cmp-values">—</div>
+                        <div class="en-cmp-status"><i class="fa-solid fa-circle-info"></i><span>Veri yok</span></div></div>`;
+                }
+                const curVal = energyTypeValue(cur, k);
+                if (!prev) {
+                    return `<div class="en-cmp neutral">${head}
+                        <div class="en-cmp-months">${escapeHtml(cur.name)}</div>
+                        <div class="en-cmp-values">${fmtNum(curVal)} <small>${unit}</small></div>
+                        <div class="en-cmp-status"><i class="fa-solid fa-circle-info"></i><span>İlk dönem, karşılaştırma yok</span></div></div>`;
+                }
+                const prevVal = energyTypeValue(prev, k);
+                const diff = prevVal - curVal;               // azalma = tasarruf
+                const pct = prevVal > 0 ? (Math.abs(diff) / prevVal * 100).toFixed(1).replace(".", ",") : "0";
+                const tone = Math.abs(diff) < 0.005 ? "neutral" : (diff > 0 ? "good" : "bad");
+                const status = tone === "neutral"
+                    ? `<i class="fa-solid fa-equals"></i><span>Değişim yok</span>`
+                    : tone === "good"
+                        ? `<i class="fa-solid fa-leaf"></i><span>Tasarruf: ${fmtNum(diff)} ${unit} (%${pct})</span>`
+                        : `<i class="fa-solid fa-triangle-exclamation"></i><span>Artış: ${fmtNum(Math.abs(diff))} ${unit} (+%${pct})</span>`;
+                return `<div class="en-cmp ${tone}">${head}
+                    <div class="en-cmp-months">${escapeHtml(prev.name)} → ${escapeHtml(cur.name)}</div>
+                    <div class="en-cmp-values">${fmtNum(prevVal)} → ${fmtNum(curVal)} <small>${unit}</small></div>
+                    <div class="en-cmp-status">${status}</div></div>`;
+            };
 
             return `
                 <div class="en-cards">
-                    ${groupCard("okul", "fa-school", "Okul Faturaları", cur.okul)}
-                    ${groupCard("pansiyon", "fa-bed", "Pansiyon Faturaları", cur.pansiyon)}
+                    ${groupCard("okul", "fa-school", "Okul Faturaları", "okul")}
+                    ${groupCard("pansiyon", "fa-bed", "Pansiyon Faturaları", "pansiyon")}
                 </div>
                 <div class="en-banner">
                     <div class="en-banner-title">
                         <div class="en-banner-icon"><i class="fa-solid fa-chart-line"></i></div>
                         <div><h3>Genel Durum</h3><p>Okul + Pansiyon</p></div>
                     </div>
-                    ${compareHTML}
-                    ${statusHTML}
+                    <div class="en-cmps">${ENERGY_KEYS.map(compareBox).join("")}</div>
                 </div>
                 <div class="en-tips">
                     <div class="en-tips-head"><i class="fa-solid fa-lightbulb" style="color:#f59e0b"></i><span>Enerji Tasarrufu İçin Kurumsal Öneriler</span></div>
@@ -3322,7 +3324,6 @@
 
             $("energy-archive-body").innerHTML = rows.map(({ p, idx }) => {
                 const complete = isPeriodComplete(p);
-                const total = periodHasData(p) ? fmtTL(sumEnergy(p.okul) + sumEnergy(p.pansiyon)) : "—";
                 const cells = ENERGY_GROUPS.map((g, gi) => ENERGY_KEYS.map((k, ki) => `
                     <td class="p-1 ${ki === 0 ? "border-l border-slate-800" : ""}">
                         <input type="number" min="0" step="0.01" value="${p[g][k] === null ? "" : p[g][k]}" onchange="setEnergyArchiveValue(${idx}, '${g}', '${k}', this)" class="${inputCls}">
@@ -3332,13 +3333,12 @@
                     <tr class="border-t border-slate-800">
                         <td class="p-2 font-bold text-amber-400 whitespace-nowrap">${escapeHtml(p.name)}<span id="en-arch-badge-${idx}" class="ml-1 text-[10px] text-red-400 ${complete ? "hidden" : ""}">(eksik)</span></td>
                         ${cells}
-                        <td id="en-arch-total-${idx}" class="p-2 text-right font-black text-white whitespace-nowrap border-l border-slate-800">${total}</td>
                         <td class="p-1 text-center"><button onclick="removeEnergyPeriodAt(${idx})" title="Dönemi sil" class="w-7 h-7 inline-flex items-center justify-center text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i></button></td>
                     </tr>`;
             }).join("");
         }
 
-        // Arşivde bir hücre düzenlenince: değeri işle, satır toplamını güncelle (odağı bozmadan)
+        // Arşivde bir hücre düzenlenince: değeri işle, "(eksik)" etiketini güncelle (odağı bozmadan)
         function setEnergyArchiveValue(idx, group, key, input) {
             const p = appData.energy.periods[idx];
             if (!p) return;
@@ -3347,7 +3347,6 @@
             input.value = val === null ? "" : val;
 
             const complete = isPeriodComplete(p);
-            setText($(`en-arch-total-${idx}`), periodHasData(p) ? fmtTL(sumEnergy(p.okul) + sumEnergy(p.pansiyon)) : "—");
             const badge = $(`en-arch-badge-${idx}`);
             if (badge) badge.classList.toggle("hidden", complete);
             markEnergyDirty();
@@ -3378,7 +3377,7 @@
         }
 
         /* ---- Excel (.xlsx) içe / dışa aktarma (harici kütüphane gerektirmez) ---- */
-        const EN_XLSX_HEADERS = ["Dönem", "Okul Elektrik (TL)", "Okul Su (TL)", "Okul Doğalgaz (TL)", "Pansiyon Elektrik (TL)", "Pansiyon Su (TL)", "Pansiyon Doğalgaz (TL)", "Toplam (TL)"];
+        const EN_XLSX_HEADERS = ["Dönem", "Okul Elektrik (kWh)", "Okul Su (m³)", "Okul Doğalgaz (m³)", "Pansiyon Elektrik (kWh)", "Pansiyon Su (m³)", "Pansiyon Doğalgaz (m³)"];
 
         const enCrcTable = (() => {
             const t = new Uint32Array(256);
@@ -3451,12 +3450,11 @@
                     if (Number.isFinite(v)) cells += `<c r="${enColName(ci)}${r}" s="2"><v>${v}</v></c>`;
                     ci++;
                 }));
-                if (periodHasData(p)) cells += `<c r="H${r}" s="2"><v>${sumEnergy(p.okul) + sumEnergy(p.pansiyon)}</v></c>`;
                 rows += `<row r="${r}">${cells}</row>`;
             });
 
             const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="18" customWidth="1"/><col min="2" max="8" width="24" customWidth="1"/></cols><sheetData>${rows}</sheetData></worksheet>`;
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="18" customWidth="1"/><col min="2" max="7" width="24" customWidth="1"/></cols><sheetData>${rows}</sheetData></worksheet>`;
 
             const files = [
                 { name: "[Content_Types].xml", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
