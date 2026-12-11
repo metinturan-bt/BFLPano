@@ -1873,6 +1873,13 @@
                     iframe.style.transform = transform;
                     iframe.style.transformOrigin = "top center";
                 }
+                // Yukarı kaydırmada altta boşluk kalmaması için iframe, kaydırılan miktar kadar uzatılır (kaydırma mesafesi değişmez)
+                const shift = slide.enableShift ? Number(slide.offsetY) || 0 : 0;
+                if (shift > 0) {
+                    iframe.style.height = `${100 + shift}%`;
+                    iframe.style.alignSelf = "flex-start";
+                    iframe.style.transform = transform.replace(`translateY(-${slide.offsetY}%)`, `translateY(-${shift * 100 / (100 + shift)}%)`);
+                }
                 container.appendChild(iframe);
             } else {
                 const img = document.createElement("img");
